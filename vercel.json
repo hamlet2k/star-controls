@@ -23,6 +23,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/migration", "destination": "/migration/index.html" },
     { "source": "/library", "destination": "/library/index.html" },
     { "source": "/app", "destination": "/editor.html" },
     { "source": "/app/:path*", "destination": "/editor.html" }

@@ -1,4 +1,6 @@
 * { box-sizing: border-box }
+.migration-link { display: inline-block; margin-top: 14px; color: var(--cyan); font-weight: 600; font-size: 15px }
+.migration-link:hover { text-decoration: underline }
 :root {
   color-scheme: dark;
   --cyan: #5cdbff;

@@ -278,14 +278,15 @@
     <action name="v_emergency_exit" activationMode="tap" keyboard="u+lshift" joystick=" " UILabel="@ui_CIEmergencyExit" UIDescription="@ui_CIEmergencyExitDesc" />
     <action name="v_eject" activationMode="press" keyboard="ralt+y" gamepad=" " joystick=" " UILabel="@ui_CIEject" UIDescription="@ui_CIEjectDesc" Category="PlayerActions" />
     <action name="v_view_look_behind" activationMode="delayed_hold_no_retrigger" keyboard="comma" joystick=" " gamepad="shoulderl+a" UILabel="@ui_CILookBehind" UIDescription="@ui_CILookBehindDesc" />
-    <action name="v_toggle_mining_mode" activationMode="press" keyboard="m" gamepad=" " joystick=" " UILabel="@ui_CIMiningMode" UIDescription="@ui_CIMiningModeDesc" Category="ShipSystems" />
-    <action name="v_toggle_salvage_mode" activationMode="press" keyboard="m" gamepad=" " joystick=" " UILabel="@ui_CISalvageMode" UIDescription="@ui_CISalvageModeDesc" Category="ShipSystems" />
-    <action name="v_toggle_refuel_mode" activationMode="press" keyboard="m" gamepad=" " joystick=" " UILabel="@ui_CIRefuelMode" UIDescription="@ui_CIRefuelModeDesc" Category="ShipSystems" />
-    <action name="v_toggle_scan_mode" activationMode="press" keyboard="v" gamepad="dpad_right" joystick=" " UILabel="@ui_CIScanningMode" UIDescription="@ui_CIScanningModeDesc" Category="ShipSystems" />
-    <action name="v_toggle_quantum_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIQuantumTravelSystemToggle" UIDescription="@ui_CIQuantumTravelSystemToggleDesc" Category="ShipSystems" />
-    <action name="v_toggle_missile_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIMissileMode" UIDescription="@ui_CIMissileModeDesc" Category="ShipSystems" />
-    <action name="v_toggle_guns_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_toggle_guns_mode" UIDescription="@ui_v_toggle_guns_mode_desc" Category="ShipSystems" />
-    <action name="v_toggle_flight_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_toggle_flight_mode" UIDescription="@ui_v_toggle_flight_mode_desc" Category="ShipSystems" />
+    <action name="v_toggle_mining_mode" activationMode="tap" keyboard="" gamepad=" " joystick=" " UILabel="@ui_CIMiningMode" UIDescription="@ui_CIMiningModeDesc" Category="ShipSystems" />
+    <action name="v_toggle_salvage_mode" activationMode="tap" keyboard="" gamepad=" " joystick=" " UILabel="@ui_CISalvageMode" UIDescription="@ui_CISalvageModeDesc" Category="ShipSystems" />
+    <action name="v_cycle_industrial_mode" activationMode="tap" keyboard="m" gamepad=" " joystick=" " UILabel="@ui_CIIndustrialMode" UIDescription="@ui_CIIndustrialModeDesc" Category="ShipSystems" />
+    <action name="v_toggle_refuel_mode" activationMode="tap" keyboard="m" gamepad=" " joystick=" " UILabel="@ui_CIRefuelMode" UIDescription="@ui_CIRefuelModeDesc" Category="ShipSystems" />
+    <action name="v_toggle_scan_mode" activationMode="tap" keyboard="v" gamepad="dpad_right" joystick=" " UILabel="@ui_CIScanningMode" UIDescription="@ui_CIScanningModeDesc" Category="ShipSystems" />
+    <action name="v_toggle_quantum_mode" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIQuantumTravelSystemToggle" UIDescription="@ui_CIQuantumTravelSystemToggleDesc" Category="ShipSystems" />
+    <action name="v_toggle_missile_mode" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIMissileMode" UIDescription="@ui_CIMissileModeDesc" Category="ShipSystems" />
+    <action name="v_toggle_guns_mode" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_toggle_guns_mode" UIDescription="@ui_v_toggle_guns_mode_desc" Category="ShipSystems" />
+    <action name="v_toggle_flight_mode" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_toggle_flight_mode" UIDescription="@ui_v_toggle_flight_mode_desc" Category="ShipSystems" />
     <action name="v_set_mining_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_set_mining_mode" UIDescription="@ui_v_set_mining_mode_desc" />
     <action name="v_set_salvage_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_set_salvage_mode" UIDescription="@ui_v_set_salvage_mode_desc" />
     <action name="v_set_refuel_mode" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_set_refuel_mode" UIDescription="@ui_v_set_refuel_mode_desc" />
@@ -302,16 +303,7 @@
     <action name="v_light_amplification_toggle" activationMode="tap" keyboard="ralt+l" gamepad=" " joystick=" " UILabel="@ui_v_light_amplification_toggle" UIDescription="@ui_v_light_amplification_toggle_desc" />
     <action name="v_light_amplification_on" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_light_amplification_on" UIDescription="@ui_v_light_amplification_on_desc" />
     <action name="v_light_amplification_off" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_v_light_amplification_off" UIDescription="@ui_v_light_amplification_off_desc" />
-  </actionmap>
-  <actionmap name="spaceship_general" version="2" UILabel="@ui_CGSpaceFlightCockpit" UICategory="@ui_CCSpaceFlight">
-    <action name="v_self_destruct" activationMode="delayed_press_medium" keyboard="backspace" joystick=" " UILabel="@ui_CISelfDestruct" UIDescription="@ui_CISelfDestructDesc" Category="ShipSystems">
-      <gamepad activationMode="delayed_press_medium" input=" " />
-    </action>
-    <action name="v_cooler_throttle_up" onPress="1" onHold="1" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICoolerThrottleUp" UIDescription="@ui_CICoolerThrottleUpDesc" />
-    <action name="v_cooler_throttle_down" onPress="1" onHold="1" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICoolerThrottleDown" UIDescription="@ui_CICoolerThrottleDownDesc" />
-    <action name="spectate_enterpuremode" activationMode="delayed_press" keyboard="" UILabel="" UIDescription="" />
-    <action name="v_flightready" activationMode="press" keyboard="ralt+r" gamepad=" " joystick=" " UILabel="@ui_CICockpitFlightReady" UIDescription="@ui_CICockpitFlightReadyDesc" Category="ShipSystems" />
-    <action name="v_toggle_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsToggleAll" UIDescription="@ui_CICockpitDoorsToggleAllDesc" Category="VehicleActions">
+    <action name="v_toggle_all_doors" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsToggleAll" UIDescription="@ui_CICockpitDoorsToggleAllDesc" Category="VehicleActions">
       <states>
         <state name="opened" UILabel="@ui_CICockpitDoorsToggleAll_Close_All" />
         <state name="closed" UILabel="@ui_CICockpitDoorsToggleAll_Open_All" />
@@ -327,7 +319,7 @@
     </action>
     <action name="v_lock_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsLockAll" UIDescription="@ui_CICockpitDoorsLockAllDesc" />
     <action name="v_unlock_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsUnlockAll" UIDescription="@ui_CICockpitDoorsUnlockAllDesc" />
-    <action name="v_toggle_all_portlocks" activationMode="press" keyboard="ralt+K" gamepad=" " joystick=" " UILabel="@ui_PortLockToggleAll" UIDescription="@ui_CICockpitPortsToggleAllDesc" Category="VehicleActions">
+    <action name="v_toggle_all_portlocks" activationMode="tap" keyboard="ralt+K" gamepad=" " joystick=" " UILabel="@ui_PortLockToggleAll" UIDescription="@ui_CICockpitPortsToggleAllDesc" Category="VehicleActions">
       <states>
         <state name="unlocked" UILabel="@ui_CICockpitLockToggleAllPorts_Lock_All" />
         <state name="locked" UILabel="@ui_CICockpitLockToggleAllPorts_Unlock_All" />
@@ -335,6 +327,15 @@
     </action>
     <action name="v_lock_all_ports" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_PortLockAll" UIDescription="@ui_PortLockAllDesc" />
     <action name="v_unlock_all_ports" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_PortUnlockAll" UIDescription="@ui_PortUnlockAllDesc" />
+  </actionmap>
+  <actionmap name="spaceship_general" version="2" UILabel="@ui_CGSpaceFlightCockpit" UICategory="@ui_CCSpaceFlight">
+    <action name="v_self_destruct" activationMode="delayed_press_medium" keyboard="backspace" joystick=" " UILabel="@ui_CISelfDestruct" UIDescription="@ui_CISelfDestructDesc" Category="ShipSystems">
+      <gamepad activationMode="delayed_press_medium" input=" " />
+    </action>
+    <action name="v_cooler_throttle_up" onPress="1" onHold="1" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICoolerThrottleUp" UIDescription="@ui_CICoolerThrottleUpDesc" />
+    <action name="v_cooler_throttle_down" onPress="1" onHold="1" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICoolerThrottleDown" UIDescription="@ui_CICoolerThrottleDownDesc" />
+    <action name="spectate_enterpuremode" activationMode="delayed_press" keyboard="" UILabel="" UIDescription="" />
+    <action name="v_flightready" activationMode="press" keyboard="ralt+r" gamepad=" " joystick=" " UILabel="@ui_CICockpitFlightReady" UIDescription="@ui_CICockpitFlightReadyDesc" Category="ShipSystems" />
     <action name="pc_conversation_option1" activationMode="all" keyboard="1" gamepad=" " joystick=" " />
     <action name="pc_conversation_option2" activationMode="all" keyboard="2" gamepad=" " joystick=" " />
     <action name="pc_conversation_option3" activationMode="all" keyboard="3" gamepad=" " joystick=" " />
@@ -739,8 +740,6 @@
         <state name="off" UILabel="@ui_CITurretGyroMode_Enable" />
       </states>
     </action>
-    <action name="turret_remote_cycle_next" activationMode="press" keyboard="d" gamepad=" " joystick=" " UILabel="@ui_turret_remote_cycle_next" UIDescription="@ " />
-    <action name="turret_remote_cycle_prev" activationMode="press" keyboard="a" gamepad=" " joystick=" " UILabel="@ui_turret_remote_cycle_prev" UIDescription="@ " />
   </actionmap>
   <actionmap name="turret_advanced" version="1" UILabel="@ui_CG_Turret_Advanced" UICategory="@ui_CCTurrets">
     <action name="turret_esp_toggle" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CI_TurrretToggleESP" UIDescription="@ui_CI_TurretToggleESPDesc">
@@ -757,6 +756,8 @@
     <action name="turret_limiter_rel_decrease" activationMode="all" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CI_TurretLimiterRelativeDecrease" UIDescription="@ui_CI_TurretLimiterRelativeDecreaseDesc" />
     <action name="turret_limiter_abs" always="1" gamepad=" " joystick=" " optionGroup="turret_limiter_absolute" UILabel="@ui_CI_TurretLimiterAbsolute" UIDescription="@ui_CI_TurretLimiterAbsoluteDesc" />
     <action name="turret_change_position" activationMode="press" keyboard="s" gamepad=" " joystick=" " UILabel="@ui_ci_turret_change_position" UIDescription="@ui_ci_turret_change_position_desc" />
+    <action name="turret_remote_cycle_next" activationMode="press" keyboard="d" gamepad=" " joystick=" " UILabel="@ui_turret_remote_cycle_next" UIDescription="@ " />
+    <action name="turret_remote_cycle_prev" activationMode="press" keyboard="a" gamepad=" " joystick=" " UILabel="@ui_turret_remote_cycle_prev" UIDescription="@ " />
   </actionmap>
   <actionmap name="spaceship_weapons" version="2" UILabel="@ui_CGSpaceFlightWeapons" UICategory="@ui_CCSpaceFlight">
     <action name="v_weapon_gimbals_state_toggle" activationMode="tap" keyboard="g" gamepad=" " joystick=" " UILabel="@ui_v_weapon_gimbals_state_toggle" UIDescription="@ui_v_weapon_gimbals_state_toggle_desc" />
@@ -968,7 +969,198 @@
     <action name="stopwatch_trigger" ActivationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_stopwatch_trigger" UIDescription="@ui_v_hud_stopwatch_trigger_desc" Category="VehicleActions" />
   </actionmap>
   <actionmap name="player" version="27" UILabel="@ui_CGFPSMovement" UICategory="@ui_CCFPS">
-    <action name="moveleft" activationMode="hold" retriggerable="1" keyboard="a" joystick=" " UILabel="@ui_CIFPSMoveLeft" UIDescription="@ui_CIFPSMoveLeftDesc" /><action name="moveright" activationMode="hold" retriggerable="1" keyboard="d" joystick=" " UILabel="@ui_CIFPSMoveRight" UIDescription="@ui_CIFPSMoveRightDesc" /><action name="moveforward" activationMode="hold" retriggerable="1" keyboard="w" joystick=" " UILabel="@ui_CIFPSMoveForward" UIDescription="@ui_CIFPSMoveForwardDesc" /><action name="moveback" activationMode="hold" retriggerable="1" keyboard="s" joystick=" " UILabel="@ui_CIFPSMoveBack" UIDescription="@ui_CIFPSMoveBackDesc" /><action name="rotateyaw" mouse="maxis_x" keyboard=" " optionGroup="fps_view_yaw" /><action name="rotatepitch" mouse="maxis_y" keyboard=" " optionGroup="fps_view_pitch" /><action name="gp_movex" gamepad="thumblx" joystick=" " optionGroup="fps_move_lateral" UILabel="@ui_CIFPSAxisMoveLeftToRight" UIDescription="@ui_CIFPSPadMoveLeftToRightDesc" /><action name="gp_movey" gamepad="thumbly" joystick=" " optionGroup="fps_move_longitudinal" UILabel="@ui_CIFPSAxisMoveForwardBackward" UIDescription="@ui_CIFPSPadMoveForwardBackwardDesc" /><action name="gp_rotateyaw" gamepad="thumbrx" joystick=" " optionGroup="fps_view_yaw" UILabel="@ui_CIFPSAxisLookYaw" UIDescription="@ui_CIFPSPadLookYawDesc" /><action name="gp_rotatepitch" gamepad="thumbry" joystick=" " optionGroup="fps_view_pitch" UILabel="@ui_CIFPSAxisLookPitch" UIDescription="@ui_CIFPSPadLookPitchDesc" /><action name="jump" activationMode="press" keyboard="space" joystick=" " UILabel="@ui_CIFPSMoveJump" UIDescription="@ui_CIFPSMoveJumpDesc" /><action name="jump_hold" onPress="0" onHold="1" pressTriggerThreshold="0.5" retriggerable="1" keyboard="space" joystick=" " UILabel="@ui_CIFPSMoveJumpHold" UIDescription="@ui_CIFPSMoveJumpHoldDesc" /><action name="jump_release" onRelease="1" keyboard="space" joystick=" " UILabel="@ui_CIFPSMoveJumpRelease" UIDescription="@ui_CIFPSMoveJumpHoldDesc" /><action name="crouch" activationMode="hold_toggle" keyboard="c" UILabel="@ui_CIFPSStanceCrouch" UIDescription="@ui_CIFPSStanceCrouchDesc" Category="PlayerActions"><states><state name="crouch" UILabel="@ui_CIFPSStanceCrouch_Stand" /><state name="stand" UILabel="@ui_CIFPSStanceCrouch_Crouch" /></states></action><action name="gp_jump" activationMode="press" gamepad="a" UILabel="@ui_CIFPSMoveJump" UIDescription="@ui_CIFPSMoveJumpDesc" /><action name="gp_crouch" activationMode="press" gamepad="b" UILabel="@ui_CIFPSStanceCrouch" UIDescription="@ui_CIFPSStanceCrouchDesc"><joystick activationMode="press" input=" " /></action><action name="prone" activationMode="press" keyboard="lctrl" joystick=" " UILabel="@ui_CIFPSStanceProne" UIDescription="@ui_CIFPSStanceProneDesc" Category="PlayerActions"><gamepad activationMode="delayed_press" input="b" /><states><state name="prone" UILabel="@ui_CIFPSStanceProne_Stand" /><state name="stand" UILabel="@ui_CIFPSStanceProne_Prone" /></states></action><action name="sprint" activationMode="hold_toggle" keyboard="lshift" gamepad="thumbl" joystick=" " UILabel="@ui_CIFPSMoveModeSprint" UIDescription="@ui_CIFPSMoveModeSprintDesc" /><action name="walk" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSMoveModeWalk" UIDescription="@ui_CIFPSMoveModeWalkDesc" /><action name="leanleft" activationMode="hold" keyboard="q" gamepad="shoulderl+thumbl" joystick=" " UILabel="@ui_CIFPSLeanLeft" UIDescription="@ui_CIFPSLeanLeftDesc" /><action name="leanright" activationMode="hold" keyboard="e" gamepad="shoulderl+thumbr" joystick=" " UILabel="@ui_CIFPSLeanRight" UIDescription="@ui_CIFPSLeanRightDesc" /><action name="ledgegrab" activationMode="hold" keyboard="space" gamepad="a" joystick=" " UILabel="@ui_CIFPSMoveLedgeGrab" UIDescription="@ui_CIFPSMoveLedgeGrabDesc" /><action name="attack1" activationMode="all" mouse="mouse1" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSAttack1" UIDescription="@ui_CIFPSAttack1Desc" /><action name="attackSecondary" activationMode="all" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSAttack2" UIDescription="@ui_CIFPSAttack2Desc" /><action name="melee_AttackLightLeft" activationMode="tap" mouse="mouse1" keyboard=" " gamepad="triggerl_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackLightLeft" UIDescription="@ui_CIFPSAttack1Desc" /><action name="melee_AttackLightRight" activationMode="tap" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackLightRight" UIDescription="@ui_CIFPSAttack1Desc" /><action name="melee_AttackHeavyLeft" activationMode="delayed_press" mouse="mouse1" keyboard=" " gamepad="triggerl_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackHeavyLeft" UIDescription="@ui_CIFPSAttack1Desc" /><action name="melee_AttackHeavyRight" activationMode="delayed_press" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackHeavyRight" UIDescription="@ui_CIFPSAttack1Desc" /><action name="melee_block" activationMode="hold" mouse="mouse1_2" keyboard=" " gamepad="triggerl_r_btn" joystick=" " UILabel="@ui_CIFPSMeleeBlock" UIDescription="@ui_CIFPSMeleeBlockDesc" /><action name="melee_AttackSyringeStab" activationMode="tap" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackSyringeStab" UIDescription="@ui_CIFPSAttack1Desc" /><action name="melee_dodgeLeft" activationMode="double_tap_nonblocking" keyboard="a" UILabel="@ui_CIFPSMoveDodgeLeft" UIDescription="@ui_CIFPSMoveDodgeLeftDesc"><gamepad activationMode="press" input="shoulderl+thumbl_left" /></action><action name="melee_dodgeRight" activationMode="double_tap_nonblocking" keyboard="d" UILabel="@ui_CIFPSMoveDodgeRight" UIDescription="@ui_CIFPSMoveDodgeRightDesc"><gamepad activationMode="press" input="shoulderl+thumbl_right" /></action><action name="melee_dodgeBack" activationMode="double_tap_nonblocking" keyboard="s" UILabel="@ui_CIFPSMoveDodgeBack" UIDescription="@ui_CIFPSMoveDodgeBackDesc"><gamepad activationMode="press" input="shoulderl+thumbl_down" /></action><action name="restrain" activationMode="tap" mouse=" " keyboard=" " gamepad=" " joystick=" " UILabel="" UIDescription="" /><action name="weapon_melee" activationMode="delayed_press" mouse="mouse3" keyboard="" gamepad="thumbr" joystick=" " UILabel="@ui_CIFPSAttackMelee" UIDescription="@ui_CIFPSAttackMeleeDesc" /><action name="takedown_nonLethal" activationMode="delayed_press" mouse="mouse3" keyboard="" gamepad="thumbr" joystick=" " UILabel="@ui_CIFPSAttackMelee" UIDescription="@ui_CIFPSAttackMeleeDesc" /><action name="takedown_lethal" activationMode="tap" mouse="mouse3" keyboard="" gamepad="thumbr" joystick=" " UILabel="" UIDescription="" /><action name="throw_overhand" activationMode="hold" mouse="mouse1" keyboard=" " gamepad="a" joystick=" " UILabel="@ui_CIThrowOver" UIDescription="@ui_CIThrowOverDesc" /><action name="throw_underhand" activationMode="hold" mouse="mouse2" keyboard=" " gamepad="b" joystick=" " UILabel="@ui_CIThrowUnder" UIDescription="@ui_CIThrowUnderDesc" /><action name="zoom" activationMode="all" mouse="mouse2" keyboard=" " gamepad="triggerl_btn" joystick=" " UILabel="@ui_CIFPSAimDownSight" UIDescription="@ui_CIFPSAimDownSightDesc" /><action name="interact_with_scope" activationMode="tap" keyboard="lshift" gamepad="dpad_up" joystick=" " UILabel="@ui_CIFPSInteractWithScope" UIDescription="@ui_CIFPSInteractWithScope" /><action name="toggle_lowered" activationMode="tap" keyboard="lalt+r" gamepad=" " UILabel="@ui_CIFPSWeaponStanceToggle" UIDescription="@ui_CIFPSWeaponStanceToggleDesc" /><action name="select_primary_pit" activationMode="tap" keyboard="1" gamepad=" " joystick=" " UILabel="@ui_CIFPSSelectPrimary" UIDescription="@ui_CIFPSSelectPrimaryDesc" Category="WeaponSelection" /><action name="select_secondary_pit" activationMode="tap" keyboard="2" gamepad="dpad_left" joystick=" " UILabel="@ui_CIFPSSelectSecondary" UIDescription="@ui_CIFPSSelectSecondaryDesc" Category="WeaponSelection" /><action name="select_sidearm_pit" activationMode="tap" keyboard="3" gamepad="dpad_right" joystick=" " UILabel="@ui_CIFPSSelectSidearm" UIDescription="@ui_CIFPSSelectSidearmDesc" Category="WeaponSelection" /><action name="select_meleeweapon_pit" activationMode="tap" keyboard="v" gamepad="shoulderl+dpad_right" joystick=" " UILabel="@ui_CIFPSSelectMeleeWeapon" UIDescription="@ui_CIFPSSelectMeleeWeaponDesc" Category="WeaponSelection" /><action name="select_gadget_pit" activationMode="tap" keyboard="5" gamepad="dpad_down" joystick=" " UILabel="@ui_CIFPSSelectGadget" UIDescription="@ui_CIFPSSelectGadgetDesc" Category="WeaponSelection" /><action name="selectUnarmedCombat" activationMode="tap" keyboard="6" gamepad="shoulderl+dpad_left" joystick=" " UILabel="@ui_CIFPSSelectUnarmedCombat" UIDescription="@ui_CIFPSSelectUnarmedCombatDesc" Category="WeaponSelection" /><action name="nextitem" activationMode="press" keyboard=" " gamepad=" " joystick=" " /><action name="prevItem" activationMode="press" keyboard=" " gamepad=" " joystick=" " /><action name="nextweapon" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSNextWeapon" UIDescription="@ui_CIFPSNextWeaponDesc" /><action name="prevweapon" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSPreviousWeapon" UIDescription="@ui_CIFPSPreviousWeaponDesc" /><action name="reload" activationMode="tap" keyboard="r" gamepad="x" joystick=" " UILabel="@ui_CIFPSReload" UIDescription="@ui_CIFPSReloadDesc" Category="ItemActions" /><action name="reloadSecondary" activationMode="tap" keyboard="lalt+b" gamepad=" " joystick=" " UILabel="@ui_CIFPSReloadSecondary" UIDescription="@ui_CIFPSReloadSecondaryDesc" Category="ItemActions" /><action name="ammoRepool" activationMode="press" keyboard="lalt+1" gamepad=" " joystick=" " UILabel="@ui_CIFPSAmmoRepool" UIDescription="@ui_CIFPSAmmoRepoolDesc" Category="ItemActions" /><action name="holster" activationMode="delayed_press_medium" keyboard="r" gamepad="x" joystick=" " UILabel="@ui_CIFPSHolsterWeapon" UIDescription="@ui_CIFPSHolsterWeaponDesc" Category="WeaponSelection"><states><state name="holstered" UILabel="@ui_CIFPSHolsterWeapon_Equip_Previous" /><state name="equipped" UILabel="@ui_CIFPSHolsterWeapon_Holster" /><state name="consumable" UILabel="@ui_CIFPSHolsterWeapon_Holster_Consumable" /><state name="unarmedcombat" UILabel="@ui_CIFPSHolsterWeapon_LowerFists" /></states></action><action name="drop" onPress="1" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIDropItem" UIDescription="@ui_CIDropItemDesc" /><action name="inspect" activationMode="tap" keyboard=" " joystick=" " UILabel="@ui_CIInpsectItem" UIDescription="@ui_CIInpsectItemDesc"><gamepad activationMode="double_tap" input="dpad_left" /></action><action name="customize" activationMode="tap" keyboard="j" gamepad="shoulderl+x" joystick=" " UILabel="@ui_CICustomizeWeapon" UIDescription="@ui_CICustomizeWeaponDesc" /><action name="stabilize" activationMode="hold" keyboard="lshift" gamepad="thumbl" joystick=" " UILabel="@ui_CIFPSHoldBreath" UIDescription="@ui_CIFPSHoldBreathDesc" /><action name="weapon_auxiliary_action" activationMode="press" keyboard="u" gamepad="shoulderl+dpad_left" joystick=" " UILabel="@ui_CIFPSAuxiliaryWeaponAction" UIDescription="ui_CIFPSAuxiliaryWeaponActionDesc" Category="ItemActions" /><action name="weapon_change_firemode" activationMode="press" keyboard="b" gamepad="shoulderl+dpad_up" joystick=" " UILabel="@ui_CIFPSWeaponChangeFireMode" UIDescription="@ui_CIFPSWeaponChangeFireModeDesc" Category="ItemActions" /><action name="weapon_zeroing_decrease" activationMode="press" keyboard="pgdn" gamepad=" " joystick=" " UILabel="@ui_CIFPSWeaponZeroingDecrease" UIDescription="@ui_CIFPSWeaponZeroingDecreaseDesc" Category="ItemActions" /><action name="weapon_zeroing_increase" activationMode="press" keyboard="pgup" gamepad=" " joystick=" " UILabel="@ui_CIFPSWeaponZeroingIncrease" UIDescription="@ui_CIFPSWeaponZeroingIncreaseDesc" Category="ItemActions" /><action name="fixed_speed_increment" activationMode="press" mouse="mwheel_up" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSMoveModeSpeedInc" UIDescription="@ui_CIFPSMoveModeSpeedIncDesc" /><action name="fixed_speed_decrement" activationMode="press" mouse="mwheel_down" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSMoveModeSpeedDec" UIDescription="@ui_CIFPSMoveModeSpeedDecDesc" /><action name="use" onPress="1" onRelease="1" keyboard="e" gamepad="a" joystick=" " /><action name="useAttachmentBottom" activationMode="all" keyboard="" gamepad="" joystick="" /><action name="useAttachmentTop" activationMode="all" keyboard="" gamepad="" joystick="" /><action name="downedRevivalRequest" activationMode="delayed_hold_long" keyboard="m" gamepad="" joystick="" UILabel="@ui_CIDownedRevivalRequest" UIDescription="@ui_CIDownedRevivalRequestDesc" /><action name="toggle_flashlight" activationMode="press" keyboard="t" gamepad="shoulderl+dpad_down" joystick=" " UILabel="@ui_CIFPSToggleFlashLight" UIDescription="@ui_CIFPSToggleFlashLightDesc" Category="ItemActions"><states><state name="on" UILabel="@ui_CIFPSToggleFlashLight_Disable" /><state name="off" UILabel="@ui_CIFPSToggleFlashLight_Enable" /></states></action><action name="combathealtarget" activationMode="delayed_hold" keyboard=" " gamepad=" " joystick=" " /><action name="toggleEquipHelmet" activationMode="tap" keyboard="ralt+h" gamepad=" " joystick=" " UILabel="@interaction_toggleEquipHelmet" UIDescription="@interaction_toggleEquipHelmet" Category="ItemActions"><states><state name="carried" UILabel="@ui_CIEquipHelmetToggle_Equip" /><state name="equipped" UILabel="@ui_CIEquipHelmetToggle_Unequip" /></states></action><action name="toggleAttachHelmet" activationMode="tap" keyboard="lalt+h" gamepad=" " joystick=" " UILabel="@ui_CIEquipHelmetToggle_EquipFromPort" UIDescription="@interaction_toggleEquipHelmet" Category="ItemActions"><states><state name="attached" UILabel="@ui_CIEquipHelmetToggle_EquipFromPort" /><state name="equipped" UILabel="@ui_CIEquipHelmetToggle_UnequipToPort" /></states></action><action name="toggleHelmetState" activationMode="press" keyboard=" " gamepad="" joystick=" " UILabel="@ui_CIFPSMoveModeSpeedInc" UIDescription="@ui_CIFPSMoveModeSpeedIncDesc" Category="ItemActions" /><action name="visor_next_mode" onPress="1" keyboard=" " gamepad=" " /><action name="visor_prev_mode" onPress="1" keyboard=" " gamepad=" " /><action name="visor_wipe" activationMode="press" keyboard="lalt+x" gamepad=" " joystick=" " UILabel="@ui_CIHelmetVisorWipe" UIDescription="@ui_CIHelmetVisorWipeDesc" Category="PlayerActions" /><action name="selectitem" activationMode="press" onRelease="1" mouse="mouse1" keyboard=" " gamepad="a" /><action name="cancelselect" activationMode="press" onRelease="1" mouse="mouse2" keyboard=" " gamepad="b" /><action name="thirdperson" activationMode="tap" keyboard="f4" gamepad="shoulderl+y" joystick=" " UILabel="@ui_CIFPSToggleThirdPerson" UIDescription="@ui_CIFPSToggleThirdPersonDesc" /><action name="toggle_cursor_input" activationMode="press" keyboard="f11" gamepad=" " /><action name="free_thirdperson_camera" activationMode="hold" keyboard="z" gamepad=" " joystick=" " UILabel="@ui_CIFPSToggle3rdPersonFreeView" UIDescription="@ui_CIFPSToggle3rdPersonFreeViewDesc" /><action name="pan_thirdperson_up" activationMode="press" keyboard="up" /><action name="pan_thirdperson_down" activationMode="press" keyboard="down" /><action name="zoom_out" activationMode="press" mouse="mwheel_down" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSZoomOut" UIDescription="@ui_CIFPSZoomOutDesc" /><action name="zoom_in" activationMode="press" mouse="mwheel_up" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSZoomIn" UIDescription="@ui_CIFPSZoomInDesc" /><action name="break_conversation_effects" onPress="1" onRelease="1" keyboard="" gamepad="" UILabel="" UIDescription="" /><action name="hmd_rotateyaw" keyboard="HMD_Yaw" /><action name="hmd_rotatepitch" keyboard="HMD_Pitch" /><action name="hmd_rotateroll" keyboard="HMD_Roll" /><action name="mobiglas" activationMode="press" keyboard="f1" UILabel="@ui_CIMobiGlas" UIDescription="@ui_CIMobiGlasDesc" Category="MobiGlasActions"><gamepad activationMode="tap" input="shoulderl+back" /></action><action name="ship_recall" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_ship_recall" UIDescription="@ui_ship_recall_desc" Category="MobiGlasActions" /><action name="pl_hud_open_scoreboard" activationmode="all" keyboard="f1" gamepad="shoulderl+start" joystick=" " UILabel="@ui_CIOpenScoreboard" UIDescription="@ui_CIOpenScoreboardDesc" holdTriggerDelay="0.5" /><action name="pl_hud_confirm" activationMode="press" keyboard="enter" gamepad="a" /><action name="toggle_ar_mode" activationMode="press" keyboard="" gamepad="" /><action name="ar_mode_scroll_action_up" activationMode="press" mouse="mwheel_up" keyboard=" " gamepad="dpad_up" /><action name="ar_mode_scroll_action_down" activationMode="press" mouse="mwheel_down" keyboard=" " gamepad="dpad_down" /><action name="shop_camera_zoom_in" onPress="1" onHold="1" mouse="mwheel_up" keyboard=" " gamepad="triggerl_btn" /><action name="shop_camera_zoom_out" onPress="1" onHold="1" mouse="mwheel_down" keyboard=" " gamepad="triggerr_btn" /><action name="shop_camera_mouseyaw" mouse="maxis_x" /><action name="shop_camera_mousepitch" mouse="maxis_y" /><action name="spectate_enterpuremode" activationMode="delayed_press" keyboard="" gamepad="" UILabel="" UIDescription="" /><action name="dismiss_corpse_marker" activationMode="press" keyboard="" gamepad="" joystick="" UILabel="@ui_CIDismissCorpseMarker" UIDescription="@ui_CIHDismissCorpseMarkerDesc" Category="PlayerActions" /><action name="consume" activationMode="hold" mouse="mouse1" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSAttack1" UIDescription="@ui_CIFPSAttack1Desc" /><action name="ui_3d_display_select" activationMode="tap" mouse="mouse1" keyboard="" /><action name="ui_3d_display_reorient" activationMode="tap" mouse="" keyboard="r" gamepad="thumbr" /><action name="ui_3d_display_center" activationMode="double_tap_nonblocking" mouse="mouse1" keyboard="e" gamepad="thumbl" /><action name="ui_3d_display_decenter" activationMode="double_tap_nonblocking" mouse="mouse2" keyboard="" /><action name="ui_3d_display_zoom_out_button" onPress="1" onHold="1" keyboard="np_subtract" gamepad="triggerl_btn" holdTriggerDelay="0.4" holdRepeatDelay="0.05" /><action name="ui_3d_display_zoom_in_button" onPress="1" onHold="1" keyboard="np_add" gamepad="triggerr_btn" holdTriggerDelay="0.4" holdRepeatDelay="0.05" /><action name="ui_3d_display_zoom_in_analog" gamepad="" useAnalogCompare="1" analogCompareVal="0.2" analogCompareOp="GREATERTHAN" /><action name="ui_3d_display_zoom_out_analog" gamepad="" useAnalogCompare="1" analogCompareVal="0.2" analogCompareOp="GREATERTHAN" /><action name="ui_3d_display_zoom_out_wheel" activationMode="press" mouse="mwheel_down" /><action name="ui_3d_display_zoom_in_wheel" activationMode="press" mouse="mwheel_up" /><action name="ui_3d_display_pan_toggle" onPress="1" onHold="1" onRelease="1" mouse="mouse2" keyboard="" /><action name="ui_3d_display_rotate_toggle" onPress="1" onHold="1" onRelease="1" mouse="mouse1" keyboard="" /><action name="ui_3d_display_zoom_toggle" onPress="1" onHold="1" onRelease="1" mouse="mouse3" keyboard="" gamepad="triggerr_btn" /><action name="ui_3d_display_toggledPanX" mouse="maxis_x" /><action name="ui_3d_display_toggledPanY" mouse="maxis_y" /><action name="ui_3d_display_toggledYaw" mouse="maxis_x" /><action name="ui_3d_display_toggledPitch" mouse="maxis_y" /><action name="ui_3d_display_toggledZoom" mouse="maxis_y" /><action name="ui_3d_display_nonToggledPanUp" gamepad="thumbl_up" onPress="1" onHold="1" keyboard="w" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledPanDown" gamepad="thumbl_down" onPress="1" onHold="1" keyboard="s" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledPanLeft" gamepad="thumbl_left" onPress="1" onHold="1" keyboard="a" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledPanRight" gamepad="thumbl_right" onPress="1" onHold="1" keyboard="d" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledYawUp" gamepad="thumbr_up" onPress="1" onHold="1" keyboard="up" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledYawDown" gamepad="thumbr_down" onPress="1" onHold="1" keyboard="down" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledPitchLeft" gamepad="thumbr_left" onPress="1" onHold="1" keyboard="left" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_nonToggledPitchRight" gamepad="thumbr_right" onPress="1" onHold="1" keyboard="right" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" /><action name="ui_3d_display_pinMode" activationMode="hold" keyboard="lctrl" /><action name="ui_3d_display_pinSelect" activationMode="tap" mouse="mouse1" keyboard="" /><action name="port_modification_select" activationMode="press" mouse="mouse1" keyboard=" " gamepad="a" joystick=" " UILabel="@ui_CIModifyPort" UIDescription="@ui_CIModifyPortDesc" /><action name="v_starmap" activationMode="press" keyboard="f2" joystick=" " UILabel="@ui_CIMap" UIDescription="@ui_CIMapDesc" Category="MobiGlasActions"><gamepad activationMode="delayed_hold_no_retrigger" input="shoulderl+back" /></action><action name="force_respawn" activationMode="delayed_press_medium" keyboard="backspace" gamepad=" " joystick=" " UILabel="@ui_CIForceRespawn" UIDescription="@ui_CIForceRespawnDesc" Category="PlayerActions" /><action name="pc_conversation_option1" activationMode="all" keyboard="1" gamepad=" " joystick=" " /><action name="pc_conversation_option2" activationMode="all" keyboard="2" gamepad=" " joystick=" " /><action name="pc_conversation_option3" activationMode="all" keyboard="3" gamepad=" " joystick=" " /><action name="pc_conversation_option4" activationMode="all" keyboard="4" gamepad=" " joystick=" " /><action name="pc_conversation_option5" activationMode="all" keyboard="5" gamepad=" " joystick=" " /><action name="pc_conversation_option_up" activationMode="all" mouse="mwheel_up" gamepad=" " joystick=" " /><action name="pc_conversation_option_down" activationMode="all" mouse="mwheel_down" gamepad=" " joystick=" " /><action name="pc_conversation_option_select" activationMode="all" mouse="mouse1" gamepad=" " joystick=" " /></actionmap>
+    <action name="moveleft" activationMode="hold" retriggerable="1" keyboard="a" joystick=" " UILabel="@ui_CIFPSMoveLeft" UIDescription="@ui_CIFPSMoveLeftDesc" />
+    <action name="moveright" activationMode="hold" retriggerable="1" keyboard="d" joystick=" " UILabel="@ui_CIFPSMoveRight" UIDescription="@ui_CIFPSMoveRightDesc" />
+    <action name="moveforward" activationMode="hold" retriggerable="1" keyboard="w" joystick=" " UILabel="@ui_CIFPSMoveForward" UIDescription="@ui_CIFPSMoveForwardDesc" />
+    <action name="moveback" activationMode="hold" retriggerable="1" keyboard="s" joystick=" " UILabel="@ui_CIFPSMoveBack" UIDescription="@ui_CIFPSMoveBackDesc" />
+    <action name="rotateyaw" mouse="maxis_x" keyboard=" " optionGroup="fps_view_yaw" />
+    <action name="rotatepitch" mouse="maxis_y" keyboard=" " optionGroup="fps_view_pitch" />
+    <action name="gp_movex" gamepad="thumblx" joystick=" " optionGroup="fps_move_lateral" UILabel="@ui_CIFPSAxisMoveLeftToRight" UIDescription="@ui_CIFPSPadMoveLeftToRightDesc" />
+    <action name="gp_movey" gamepad="thumbly" joystick=" " optionGroup="fps_move_longitudinal" UILabel="@ui_CIFPSAxisMoveForwardBackward" UIDescription="@ui_CIFPSPadMoveForwardBackwardDesc" />
+    <action name="gp_rotateyaw" gamepad="thumbrx" joystick=" " optionGroup="fps_view_yaw" UILabel="@ui_CIFPSAxisLookYaw" UIDescription="@ui_CIFPSPadLookYawDesc" />
+    <action name="gp_rotatepitch" gamepad="thumbry" joystick=" " optionGroup="fps_view_pitch" UILabel="@ui_CIFPSAxisLookPitch" UIDescription="@ui_CIFPSPadLookPitchDesc" />
+    <action name="jump" activationMode="press" keyboard="space" joystick=" " UILabel="@ui_CIFPSMoveJump" UIDescription="@ui_CIFPSMoveJumpDesc" />
+    <action name="jump_hold" onPress="0" onHold="1" pressTriggerThreshold="0.5" retriggerable="1" keyboard="space" joystick=" " UILabel="@ui_CIFPSMoveJumpHold" UIDescription="@ui_CIFPSMoveJumpHoldDesc" />
+    <action name="jump_release" onRelease="1" keyboard="space" joystick=" " UILabel="@ui_CIFPSMoveJumpRelease" UIDescription="@ui_CIFPSMoveJumpHoldDesc" />
+    <action name="crouch" activationMode="hold_toggle" keyboard="c" UILabel="@ui_CIFPSStanceCrouch" UIDescription="@ui_CIFPSStanceCrouchDesc" Category="PlayerActions">
+      <states>
+        <state name="crouch" UILabel="@ui_CIFPSStanceCrouch_Stand" />
+        <state name="stand" UILabel="@ui_CIFPSStanceCrouch_Crouch" />
+      </states>
+    </action>
+    <action name="gp_jump" activationMode="press" gamepad="a" UILabel="@ui_CIFPSMoveJump" UIDescription="@ui_CIFPSMoveJumpDesc" />
+    <action name="gp_crouch" activationMode="press" gamepad="b" UILabel="@ui_CIFPSStanceCrouch" UIDescription="@ui_CIFPSStanceCrouchDesc">
+      <joystick activationMode="press" input=" " />
+    </action>
+    <action name="prone" activationMode="press" keyboard="lctrl" joystick=" " UILabel="@ui_CIFPSStanceProne" UIDescription="@ui_CIFPSStanceProneDesc" Category="PlayerActions">
+      <gamepad activationMode="delayed_press" input="b" />
+      <states>
+        <state name="prone" UILabel="@ui_CIFPSStanceProne_Stand" />
+        <state name="stand" UILabel="@ui_CIFPSStanceProne_Prone" />
+      </states>
+    </action>
+    <action name="sprint" activationMode="hold_toggle" keyboard="lshift" gamepad="thumbl" joystick=" " UILabel="@ui_CIFPSMoveModeSprint" UIDescription="@ui_CIFPSMoveModeSprintDesc" />
+    <action name="walk" activationMode="tap" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSMoveModeWalk" UIDescription="@ui_CIFPSMoveModeWalkDesc" />
+    <action name="leanleft" activationMode="hold" keyboard="q" gamepad="shoulderl+thumbl" joystick=" " UILabel="@ui_CIFPSLeanLeft" UIDescription="@ui_CIFPSLeanLeftDesc" />
+    <action name="leanright" activationMode="hold" keyboard="e" gamepad="shoulderl+thumbr" joystick=" " UILabel="@ui_CIFPSLeanRight" UIDescription="@ui_CIFPSLeanRightDesc" />
+    <action name="ledgegrab" activationMode="hold" keyboard="space" gamepad="a" joystick=" " UILabel="@ui_CIFPSMoveLedgeGrab" UIDescription="@ui_CIFPSMoveLedgeGrabDesc" />
+    <action name="attack1" activationMode="all" mouse="mouse1" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSAttack1" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="attackSecondary" activationMode="all" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSAttack2" UIDescription="@ui_CIFPSAttack2Desc" />
+    <action name="melee_AttackLightLeft" activationMode="tap" mouse="mouse1" keyboard=" " gamepad="triggerl_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackLightLeft" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="melee_AttackLightRight" activationMode="tap" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackLightRight" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="melee_AttackHeavyLeft" activationMode="delayed_press" mouse="mouse1" keyboard=" " gamepad="triggerl_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackHeavyLeft" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="melee_AttackHeavyRight" activationMode="delayed_press" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackHeavyRight" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="melee_block" activationMode="hold" mouse="mouse1_2" keyboard=" " gamepad="triggerl_r_btn" joystick=" " UILabel="@ui_CIFPSMeleeBlock" UIDescription="@ui_CIFPSMeleeBlockDesc" />
+    <action name="melee_AttackSyringeStab" activationMode="tap" mouse="mouse2" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSMeleeAttackSyringeStab" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="melee_dodgeLeft" activationMode="double_tap_nonblocking" keyboard="a" UILabel="@ui_CIFPSMoveDodgeLeft" UIDescription="@ui_CIFPSMoveDodgeLeftDesc">
+      <gamepad activationMode="press" input="shoulderl+thumbl_left" />
+    </action>
+    <action name="melee_dodgeRight" activationMode="double_tap_nonblocking" keyboard="d" UILabel="@ui_CIFPSMoveDodgeRight" UIDescription="@ui_CIFPSMoveDodgeRightDesc">
+      <gamepad activationMode="press" input="shoulderl+thumbl_right" />
+    </action>
+    <action name="melee_dodgeBack" activationMode="double_tap_nonblocking" keyboard="s" UILabel="@ui_CIFPSMoveDodgeBack" UIDescription="@ui_CIFPSMoveDodgeBackDesc">
+      <gamepad activationMode="press" input="shoulderl+thumbl_down" />
+    </action>
+    <action name="restrain" activationMode="tap" mouse=" " keyboard=" " gamepad=" " joystick=" " UILabel="" UIDescription="" />
+    <action name="weapon_melee" activationMode="delayed_press" mouse="mouse3" keyboard="" gamepad="thumbr" joystick=" " UILabel="@ui_CIFPSAttackMelee" UIDescription="@ui_CIFPSAttackMeleeDesc" />
+    <action name="takedown_nonLethal" activationMode="delayed_press" mouse="mouse3" keyboard="" gamepad="thumbr" joystick=" " UILabel="@ui_CIFPSAttackMelee" UIDescription="@ui_CIFPSAttackMeleeDesc" />
+    <action name="takedown_lethal" activationMode="tap" mouse="mouse3" keyboard="" gamepad="thumbr" joystick=" " UILabel="" UIDescription="" />
+    <action name="throw_overhand" activationMode="hold_no_retrigger" mouse="mouse1" keyboard=" " gamepad="a" joystick=" " UILabel="@ui_CIThrowOver" UIDescription="@ui_CIThrowOverDesc" />
+    <action name="throw_underhand" activationMode="hold_no_retrigger" mouse="mouse2" keyboard=" " gamepad="b" joystick=" " UILabel="@ui_CIThrowUnder" UIDescription="@ui_CIThrowUnderDesc" />
+    <action name="zoom" activationMode="all" mouse="mouse2" keyboard=" " gamepad="triggerl_btn" joystick=" " UILabel="@ui_CIFPSAimDownSight" UIDescription="@ui_CIFPSAimDownSightDesc" />
+    <action name="interact_with_scope" activationMode="tap" keyboard="lshift" gamepad="dpad_up" joystick=" " UILabel="@ui_CIFPSInteractWithScope" UIDescription="@ui_CIFPSInteractWithScope" />
+    <action name="toggle_lowered" activationMode="tap" keyboard="lalt+r" gamepad=" " UILabel="@ui_CIFPSWeaponStanceToggle" UIDescription="@ui_CIFPSWeaponStanceToggleDesc" />
+    <action name="select_primary_pit" activationMode="tap" keyboard="1" gamepad=" " joystick=" " UILabel="@ui_CIFPSSelectPrimary" UIDescription="@ui_CIFPSSelectPrimaryDesc" Category="WeaponSelection" />
+    <action name="select_secondary_pit" activationMode="tap" keyboard="2" gamepad="dpad_left" joystick=" " UILabel="@ui_CIFPSSelectSecondary" UIDescription="@ui_CIFPSSelectSecondaryDesc" Category="WeaponSelection" />
+    <action name="select_sidearm_pit" activationMode="tap" keyboard="3" gamepad="dpad_right" joystick=" " UILabel="@ui_CIFPSSelectSidearm" UIDescription="@ui_CIFPSSelectSidearmDesc" Category="WeaponSelection" />
+    <action name="select_meleeweapon_pit" activationMode="tap" keyboard="v" gamepad="shoulderl+dpad_right" joystick=" " UILabel="@ui_CIFPSSelectMeleeWeapon" UIDescription="@ui_CIFPSSelectMeleeWeaponDesc" Category="WeaponSelection" />
+    <action name="select_gadget_pit" activationMode="tap" keyboard="5" gamepad="dpad_down" joystick=" " UILabel="@ui_CIFPSSelectGadget" UIDescription="@ui_CIFPSSelectGadgetDesc" Category="WeaponSelection" />
+    <action name="selectUnarmedCombat" activationMode="tap" keyboard="6" gamepad="shoulderl+dpad_left" joystick=" " UILabel="@ui_CIFPSSelectUnarmedCombat" UIDescription="@ui_CIFPSSelectUnarmedCombatDesc" Category="WeaponSelection" />
+    <action name="nextitem" activationMode="press" keyboard=" " gamepad=" " joystick=" " />
+    <action name="prevItem" activationMode="press" keyboard=" " gamepad=" " joystick=" " />
+    <action name="nextweapon" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSNextWeapon" UIDescription="@ui_CIFPSNextWeaponDesc" />
+    <action name="prevweapon" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSPreviousWeapon" UIDescription="@ui_CIFPSPreviousWeaponDesc" />
+    <action name="reload" activationMode="tap" keyboard="r" gamepad="x" joystick=" " UILabel="@ui_CIFPSReload" UIDescription="@ui_CIFPSReloadDesc" Category="ItemActions" />
+    <action name="reloadSecondary" activationMode="tap" keyboard="lalt+b" gamepad=" " joystick=" " UILabel="@ui_CIFPSReloadSecondary" UIDescription="@ui_CIFPSReloadSecondaryDesc" Category="ItemActions" />
+    <action name="ammoRepool" activationMode="press" keyboard="lalt+1" gamepad=" " joystick=" " UILabel="@ui_CIFPSAmmoRepool" UIDescription="@ui_CIFPSAmmoRepoolDesc" Category="ItemActions" />
+    <action name="holster" activationMode="delayed_press_medium" keyboard="r" gamepad="x" joystick=" " UILabel="@ui_CIFPSHolsterWeapon" UIDescription="@ui_CIFPSHolsterWeaponDesc" Category="WeaponSelection">
+      <states>
+        <state name="holstered" UILabel="@ui_CIFPSHolsterWeapon_Equip_Previous" />
+        <state name="equipped" UILabel="@ui_CIFPSHolsterWeapon_Holster" />
+        <state name="consumable" UILabel="@ui_CIFPSHolsterWeapon_Holster_Consumable" />
+        <state name="unarmedcombat" UILabel="@ui_CIFPSHolsterWeapon_LowerFists" />
+      </states>
+    </action>
+    <action name="drop" onPress="1" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIDropItem" UIDescription="@ui_CIDropItemDesc" />
+    <action name="inspect" activationMode="tap" keyboard=" " joystick=" " UILabel="@ui_CIInpsectItem" UIDescription="@ui_CIInpsectItemDesc">
+      <gamepad activationMode="double_tap" input="dpad_left" />
+    </action>
+    <action name="customize" activationMode="tap" keyboard="j" gamepad="shoulderl+x" joystick=" " UILabel="@ui_CICustomizeWeapon" UIDescription="@ui_CICustomizeWeaponDesc" />
+    <action name="stabilize" activationMode="hold" keyboard="lshift" gamepad="thumbl" joystick=" " UILabel="@ui_CIFPSHoldBreath" UIDescription="@ui_CIFPSHoldBreathDesc" />
+    <action name="weapon_auxiliary_action" activationMode="press" keyboard="u" gamepad="shoulderl+dpad_left" joystick=" " UILabel="@ui_CIFPSAuxiliaryWeaponAction" UIDescription="ui_CIFPSAuxiliaryWeaponActionDesc" Category="ItemActions" />
+    <action name="weapon_change_firemode" activationMode="press" keyboard="b" gamepad="shoulderl+dpad_up" joystick=" " UILabel="@ui_CIFPSWeaponChangeFireMode" UIDescription="@ui_CIFPSWeaponChangeFireModeDesc" Category="ItemActions" />
+    <action name="weapon_zeroing_decrease" activationMode="press" keyboard="pgdn" gamepad=" " joystick=" " UILabel="@ui_CIFPSWeaponZeroingDecrease" UIDescription="@ui_CIFPSWeaponZeroingDecreaseDesc" Category="ItemActions" />
+    <action name="weapon_zeroing_increase" activationMode="press" keyboard="pgup" gamepad=" " joystick=" " UILabel="@ui_CIFPSWeaponZeroingIncrease" UIDescription="@ui_CIFPSWeaponZeroingIncreaseDesc" Category="ItemActions" />
+    <action name="fixed_speed_increment" activationMode="press" mouse="mwheel_up" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSMoveModeSpeedInc" UIDescription="@ui_CIFPSMoveModeSpeedIncDesc" />
+    <action name="fixed_speed_decrement" activationMode="press" mouse="mwheel_down" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSMoveModeSpeedDec" UIDescription="@ui_CIFPSMoveModeSpeedDecDesc" />
+    <action name="use" onPress="1" onRelease="1" keyboard="e" gamepad="a" joystick=" " />
+    <action name="useAttachmentBottom" activationMode="all" keyboard="" gamepad="" joystick="" />
+    <action name="useAttachmentTop" activationMode="all" keyboard="" gamepad="" joystick="" />
+    <action name="downedRevivalRequest" activationMode="delayed_hold_long" keyboard="m" gamepad="" joystick="" UILabel="@ui_CIDownedRevivalRequest" UIDescription="@ui_CIDownedRevivalRequestDesc" />
+    <action name="toggle_flashlight" activationMode="press" keyboard="t" gamepad="shoulderl+dpad_down" joystick=" " UILabel="@ui_CIFPSToggleFlashLight" UIDescription="@ui_CIFPSToggleFlashLightDesc" Category="ItemActions">
+      <states>
+        <state name="on" UILabel="@ui_CIFPSToggleFlashLight_Disable" />
+        <state name="off" UILabel="@ui_CIFPSToggleFlashLight_Enable" />
+      </states>
+    </action>
+    <action name="combathealtarget" activationMode="delayed_hold" keyboard=" " gamepad=" " joystick=" " />
+    <action name="toggleEquipHelmet" activationMode="tap" keyboard="ralt+h" gamepad=" " joystick=" " UILabel="@interaction_toggleEquipHelmet" UIDescription="@interaction_toggleEquipHelmet" Category="ItemActions">
+      <states>
+        <state name="carried" UILabel="@ui_CIEquipHelmetToggle_Equip" />
+        <state name="equipped" UILabel="@ui_CIEquipHelmetToggle_Unequip" />
+      </states>
+    </action>
+    <action name="toggleAttachHelmet" activationMode="tap" keyboard="lalt+h" gamepad=" " joystick=" " UILabel="@ui_CIEquipHelmetToggle_EquipFromPort" UIDescription="@interaction_toggleEquipHelmet" Category="ItemActions">
+      <states>
+        <state name="attached" UILabel="@ui_CIEquipHelmetToggle_EquipFromPort" />
+        <state name="equipped" UILabel="@ui_CIEquipHelmetToggle_UnequipToPort" />
+      </states>
+    </action>
+    <action name="toggleHelmetState" activationMode="press" keyboard=" " gamepad="" joystick=" " UILabel="@ui_CIFPSMoveModeSpeedInc" UIDescription="@ui_CIFPSMoveModeSpeedIncDesc" Category="ItemActions" />
+    <action name="visor_next_mode" onPress="1" keyboard=" " gamepad=" " />
+    <action name="visor_prev_mode" onPress="1" keyboard=" " gamepad=" " />
+    <action name="visor_wipe" activationMode="press" keyboard="lalt+x" gamepad=" " joystick=" " UILabel="@ui_CIHelmetVisorWipe" UIDescription="@ui_CIHelmetVisorWipeDesc" Category="PlayerActions" />
+    <action name="selectitem" activationMode="press" onRelease="1" mouse="mouse1" keyboard=" " gamepad="a" />
+    <action name="cancelselect" activationMode="press" onRelease="1" mouse="mouse2" keyboard=" " gamepad="b" />
+    <action name="thirdperson" activationMode="tap" keyboard="f4" gamepad="shoulderl+y" joystick=" " UILabel="@ui_CIFPSToggleThirdPerson" UIDescription="@ui_CIFPSToggleThirdPersonDesc" />
+    <action name="toggle_cursor_input" activationMode="press" keyboard="f11" gamepad=" " />
+    <action name="free_thirdperson_camera" activationMode="hold" keyboard="z" gamepad=" " joystick=" " UILabel="@ui_CIFPSToggle3rdPersonFreeView" UIDescription="@ui_CIFPSToggle3rdPersonFreeViewDesc" />
+    <action name="pan_thirdperson_up" activationMode="press" keyboard="up" />
+    <action name="pan_thirdperson_down" activationMode="press" keyboard="down" />
+    <action name="zoom_out" activationMode="press" mouse="mwheel_down" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSZoomOut" UIDescription="@ui_CIFPSZoomOutDesc" />
+    <action name="zoom_in" activationMode="press" mouse="mwheel_up" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CIFPSZoomIn" UIDescription="@ui_CIFPSZoomInDesc" />
+    <action name="break_conversation_effects" onPress="1" onRelease="1" keyboard="" gamepad="" UILabel="" UIDescription="" />
+    <action name="hmd_rotateyaw" keyboard="HMD_Yaw" />
+    <action name="hmd_rotatepitch" keyboard="HMD_Pitch" />
+    <action name="hmd_rotateroll" keyboard="HMD_Roll" />
+    <action name="mobiglas" activationMode="press" keyboard="f1" UILabel="@ui_CIMobiGlas" UIDescription="@ui_CIMobiGlasDesc" Category="MobiGlasActions">
+      <gamepad activationMode="tap" input="shoulderl+back" />
+    </action>
+    <action name="ship_recall" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_ship_recall" UIDescription="@ui_ship_recall_desc" Category="MobiGlasActions" />
+    <action name="pl_hud_open_scoreboard" activationmode="all" keyboard="f1" gamepad="shoulderl+start" joystick=" " UILabel="@ui_CIOpenScoreboard" UIDescription="@ui_CIOpenScoreboardDesc" holdTriggerDelay="0.5" />
+    <action name="pl_hud_confirm" activationMode="press" keyboard="enter" gamepad="a" />
+    <action name="toggle_ar_mode" activationMode="press" keyboard="" gamepad="" />
+    <action name="ar_mode_scroll_action_up" activationMode="press" mouse="mwheel_up" keyboard=" " gamepad="dpad_up" />
+    <action name="ar_mode_scroll_action_down" activationMode="press" mouse="mwheel_down" keyboard=" " gamepad="dpad_down" />
+    <action name="shop_camera_zoom_in" onPress="1" onHold="1" mouse="mwheel_up" keyboard=" " gamepad="triggerl_btn" />
+    <action name="shop_camera_zoom_out" onPress="1" onHold="1" mouse="mwheel_down" keyboard=" " gamepad="triggerr_btn" />
+    <action name="shop_camera_mouseyaw" mouse="maxis_x" />
+    <action name="shop_camera_mousepitch" mouse="maxis_y" />
+    <action name="spectate_enterpuremode" activationMode="delayed_press" keyboard="" gamepad="" UILabel="" UIDescription="" />
+    <action name="dismiss_corpse_marker" activationMode="press" keyboard="" gamepad="" joystick="" UILabel="@ui_CIDismissCorpseMarker" UIDescription="@ui_CIHDismissCorpseMarkerDesc" Category="PlayerActions" />
+    <action name="consume" activationMode="hold" mouse="mouse1" keyboard=" " gamepad="triggerr_btn" joystick=" " UILabel="@ui_CIFPSAttack1" UIDescription="@ui_CIFPSAttack1Desc" />
+    <action name="ui_3d_display_select" activationMode="tap" mouse="mouse1" keyboard="" />
+    <action name="ui_3d_display_reorient" activationMode="tap" mouse="" keyboard="r" gamepad="thumbr" />
+    <action name="ui_3d_display_center" activationMode="double_tap_nonblocking" mouse="mouse1" keyboard="e" gamepad="thumbl" />
+    <action name="ui_3d_display_decenter" activationMode="double_tap_nonblocking" mouse="mouse2" keyboard="" />
+    <action name="ui_3d_display_zoom_out_button" onPress="1" onHold="1" keyboard="np_subtract" gamepad="triggerl_btn" holdTriggerDelay="0.4" holdRepeatDelay="0.05" />
+    <action name="ui_3d_display_zoom_in_button" onPress="1" onHold="1" keyboard="np_add" gamepad="triggerr_btn" holdTriggerDelay="0.4" holdRepeatDelay="0.05" />
+    <action name="ui_3d_display_zoom_in_analog" gamepad="" useAnalogCompare="1" analogCompareVal="0.2" analogCompareOp="GREATERTHAN" />
+    <action name="ui_3d_display_zoom_out_analog" gamepad="" useAnalogCompare="1" analogCompareVal="0.2" analogCompareOp="GREATERTHAN" />
+    <action name="ui_3d_display_zoom_out_wheel" activationMode="press" mouse="mwheel_down" />
+    <action name="ui_3d_display_zoom_in_wheel" activationMode="press" mouse="mwheel_up" />
+    <action name="ui_3d_display_pan_toggle" onPress="1" onHold="1" onRelease="1" mouse="mouse2" keyboard="" />
+    <action name="ui_3d_display_rotate_toggle" onPress="1" onHold="1" onRelease="1" mouse="mouse1" keyboard="" />
+    <action name="ui_3d_display_zoom_toggle" onPress="1" onHold="1" onRelease="1" mouse="mouse3" keyboard="" gamepad="triggerr_btn" />
+    <action name="ui_3d_display_toggledPanX" mouse="maxis_x" />
+    <action name="ui_3d_display_toggledPanY" mouse="maxis_y" />
+    <action name="ui_3d_display_toggledYaw" mouse="maxis_x" />
+    <action name="ui_3d_display_toggledPitch" mouse="maxis_y" />
+    <action name="ui_3d_display_toggledZoom" mouse="maxis_y" />
+    <action name="ui_3d_display_nonToggledPanUp" gamepad="thumbl_up" onPress="1" onHold="1" keyboard="w" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledPanDown" gamepad="thumbl_down" onPress="1" onHold="1" keyboard="s" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledPanLeft" gamepad="thumbl_left" onPress="1" onHold="1" keyboard="a" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledPanRight" gamepad="thumbl_right" onPress="1" onHold="1" keyboard="d" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledYawUp" gamepad="thumbr_up" onPress="1" onHold="1" keyboard="up" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledYawDown" gamepad="thumbr_down" onPress="1" onHold="1" keyboard="down" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledPitchLeft" gamepad="thumbr_left" onPress="1" onHold="1" keyboard="left" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_nonToggledPitchRight" gamepad="thumbr_right" onPress="1" onHold="1" keyboard="right" useAnalogCompare="1" analogCompareVal="0" analogCompareOp="NOTEQUALS" />
+    <action name="ui_3d_display_pinMode" activationMode="hold" keyboard="lctrl" />
+    <action name="ui_3d_display_pinSelect" activationMode="tap" mouse="mouse1" keyboard="" />
+    <action name="port_modification_select" activationMode="press" mouse="mouse1" keyboard=" " gamepad="a" joystick=" " UILabel="@ui_CIModifyPort" UIDescription="@ui_CIModifyPortDesc" />
+    <action name="v_starmap" activationMode="press" keyboard="f2" joystick=" " UILabel="@ui_CIMap" UIDescription="@ui_CIMapDesc" Category="MobiGlasActions">
+      <gamepad activationMode="delayed_hold_no_retrigger" input="shoulderl+back" />
+    </action>
+    <action name="force_respawn" activationMode="delayed_press_medium" keyboard="backspace" gamepad=" " joystick=" " UILabel="@ui_CIForceRespawn" UIDescription="@ui_CIForceRespawnDesc" Category="PlayerActions" />
+    <action name="pc_conversation_option1" activationMode="all" keyboard="1" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option2" activationMode="all" keyboard="2" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option3" activationMode="all" keyboard="3" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option4" activationMode="all" keyboard="4" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option5" activationMode="all" keyboard="5" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option_up" activationMode="all" mouse="mwheel_up" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option_down" activationMode="all" mouse="mwheel_down" gamepad=" " joystick=" " />
+    <action name="pc_conversation_option_select" activationMode="all" mouse="mouse1" gamepad=" " joystick=" " />
+  </actionmap>
   <actionmap name="prone" version="1" UILabel="@ui_CGFPSMovement" UICategory="@ui_CCFPS">
     <action name="prone_rollleft" joystick=" " UILabel="@ui_CIFPSProneRollLeft" UIDescription="@ui_CIFPSProneRollLeftDesc">
       <keyboard activationMode="double_tap" input="q" />
@@ -1096,30 +1288,6 @@
       <gamepad activationMode="tap" input="shoulderl+back" />
     </action>
     <action name="v_flightready" activationMode="press" keyboard="ralt+r" gamepad="shoulderl+shoulderr" joystick=" " UILabel="@ui_CICockpitFlightReady" UIDescription="@ui_CICockpitFlightReadyDesc" Category="ShipSystems" />
-    <action name="v_toggle_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsToggleAll" UIDescription="@ui_CICockpitDoorsToggleAllDesc" Category="VehicleActions">
-      <states>
-        <state name="opened" UILabel="@ui_CICockpitDoorsToggleAll_Close_All" />
-        <state name="closed" UILabel="@ui_CICockpitDoorsToggleAll_Open_All" />
-      </states>
-    </action>
-    <action name="v_open_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsOpenAll" UIDescription="@ui_CICockpitDoorsOpenAllDesc" />
-    <action name="v_close_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsCloseAll" UIDescription="@ui_CICockpitDoorsCloseAllDesc" />
-    <action name="v_toggle_all_doorlocks" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitLockToggleAll" UIDescription="@ui_CICockpitLockToggleAllDesc">
-      <states>
-        <state name="unlocked" UILabel="@ui_CICockpitLockToggleAll_Lock_All" />
-        <state name="locked" UILabel="@ui_CICockpitLockToggleAll_Unlock_All" />
-      </states>
-    </action>
-    <action name="v_lock_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsLockAll" UIDescription="@ui_CICockpitDoorsLockAllDesc" />
-    <action name="v_unlock_all_doors" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_CICockpitDoorsUnlockAll" UIDescription="@ui_CICockpitDoorsUnlockAllDesc" />
-    <action name="v_toggle_all_portlocks" activationMode="press" keyboard="ralt+K" gamepad=" " joystick=" " UILabel="@ui_PortLockToggleAll" UIDescription="@ui_CICockpitPortsToggleAllDesc" Category="VehicleActions">
-      <states>
-        <state name="unlocked" UILabel="@ui_CICockpitLockToggleAllPorts_Lock_All" />
-        <state name="locked" UILabel="@ui_CICockpitLockToggleAllPorts_Unlock_All" />
-      </states>
-    </action>
-    <action name="v_lock_all_ports" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_PortLockAll" UIDescription="@ui_PortLockAllDesc" />
-    <action name="v_unlock_all_ports" activationMode="press" keyboard=" " gamepad=" " joystick=" " UILabel="@ui_PortUnlockAll" UIDescription="@ui_PortUnlockAllDesc" />
     <action name="v_starmap" activationMode="press" keyboard="f2" joystick=" " UILabel="@ui_CIMap" UIDescription="@ui_CIMapDesc" Category="MobiGlasActions">
       <gamepad activationMode="delayed_hold_no_retrigger" input="shoulderl+back" />
     </action>
@@ -1393,6 +1561,7 @@
     <action name="hmd_toggle" activationMode="press" keyboard="np_divide" joystick=" " gamepad=" " UILabel="@ui_hmd_toggle" UIDescription="@ui_hmd_toggle_desc" />
     <action name="hmd_recenter" activationMode="press" keyboard="np_5" joystick=" " gamepad=" " UILabel="@ui_hmd_recenter" UIDescription="@ui_hmd_recenter_desc" />
     <action name="hmd_theater_mode_toggle" activationMode="press" keyboard="lalt+np_5" joystick=" " gamepad=" " UILabel="@ui_hmd_theater_mode_toggle" UIDescription="@ui_hmd_theater_mode_toggle_desc" />
+    <action name="hmd_theater_screen_move" activationMode="hold" keyboard=" " joystick=" " gamepad=" " UILabel="@ui_hmd_theater_screen_move" UIDescription="@ui_hmd_theater_screen_move_desc" />
     <action name="hmd_lens_display_toggle" activationMode="press" keyboard=" " joystick=" " gamepad=" " UILabel="@ui_hmd_lensDisplay_toggle" UIDescription="@ui_hmd_lensDisplay_toggle_desc" />
     <action name="headtrack_enabled" activationMode="press" keyboard="np_divide" joystick=" " gamepad=" " UILabel="@ui_CIHeadTrackEnabled" UIDescription="@ui_CIHeadTrackEnabledDesc" />
     <action name="headtrack_hold" activationMode="hold" keyboard=" " joystick=" " gamepad=" " UILabel="@ui_CIHeadTrackHold" UIDescription="@ui_CIHeadTrackHoldDesc" />

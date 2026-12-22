@@ -1,14 +1,14 @@
 {
     "Data": {
-        "Branch": "sc-alpha-4.10.2",
-        "BuildDateStamp": "Wed Oct 07 2026",
-        "BuildId": "711733b7-5053-4184-973d-6181e8ee9f32",
-        "BuildTimeStamp": "02:39:36 PM CST",
+        "Branch": "sc-alpha-5.0.0",
+        "BuildDateStamp": "Fri Dec 18 2026",
+        "BuildId": "d3a8a3b1-7ae2-45b7-a0e7-771fe5ae2de2",
+        "BuildTimeStamp": "05:20:24 PM CST",
         "Config": "shipping",
         "Platform": "pc",
-        "RequestedP4ChangeNum": "12881860",
+        "RequestedP4ChangeNum": "13468618",
         "Shelved_Change": "",
         "Tag": "public",
-        "Version": "4.10.196.36804"
+        "Version": "5.0.205.33738"
     }
 }

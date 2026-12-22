@@ -47,7 +47,7 @@ import { applyRematch, computeRematch, knownDevices, shiftToOrder, type Rematch 
 import { DropOverlay, ImportShiftDialog, RematchBanner, type DropZone } from './components/GameState';
 import { CopyText } from './components/CopyButton';
 import { useGamePaths } from './lib/gameFolder';
-import { buildRows } from './lib/merge';
+import { buildRows, movedControls } from './lib/merge';
 import { parseQuery, scoreRow } from './lib/search';
 import { load, save, type Persisted } from './lib/storage';
 import type { Binding, DefaultsData, Device, Group, Profile, ProfileDevice, Rebind, RebindMap, Row } from './lib/types';
@@ -216,6 +216,7 @@ export default function App() {
   useLayoutEffect(() => { storeRef.current = store; undoRef.current = undo; }, [store, undo]);
 
   const rows = useMemo(() => buildRows(DEFAULTS, profile), [profile]);
+  const moved = useMemo(() => movedControls(rows), [rows]);
   const [includeDefaultOverlaps, setIncludeDefaultOverlaps] = useState(false);
   const conflicts = useMemo(() => findConflicts(rows, includeDefaultOverlaps), [rows, includeDefaultOverlaps]);
 
@@ -906,6 +907,7 @@ export default function App() {
               <span aria-hidden="true">↗</span>
             </span>
           </a>
+          <a className="shrink-0 text-sm font-semibold text-hud hover:underline" href="/migration/" target="_blank" rel="noopener noreferrer">Migration guide ↗</a>
           <button type="button" aria-label="Dismiss desktop app banner" onClick={() => setShowDesktopBanner(false)}
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded text-slate-300 hover:bg-hud/10 hover:text-hud2 focus-visible:outline-2 focus-visible:outline-hud">
             <Ico name="close" className="h-5 w-5" />
@@ -1074,6 +1076,13 @@ export default function App() {
         <StaleBuildBanner />
         <main className="min-w-0 flex-1 overflow-y-auto p-4 scrollbar-thin" id="main">
           {rematchBanner && !devicesOpen && <div className="mb-3">{rematchBanner}</div>}
+          {view === 'list' && moved.length > 0 && (
+            <details className="mb-3 rounded-md border border-mod/50 bg-black/30 px-3 py-2 text-sm text-slate-300">
+              <summary className="cursor-pointer text-mod">5.0 moved {moved.length} {moved.length === 1 ? 'control' : 'controls'} in this profile. Review before exporting.</summary>
+              <p className="mt-2">Your old entries remain under Unlisted and in the exported XML. Turn on Show unbound and search for each action below to set its new binding. Ship and ground vehicle doors now share controls.</p>
+              <ul className="mt-2">{moved.map(({ old, current }) => <li key={old.id}>{old.mapLabel} → {current.mapLabel} · {current.label}</li>)}</ul>
+            </details>
+          )}
           {!profile && !filtered.hasQuery && view === 'list' && (
             <div className="hud-panel hud-corners mb-4 flex flex-wrap items-center gap-4 rounded-lg px-4 py-3">
               <div className="flex-1 text-sm text-slate-300">
@@ -1210,11 +1219,12 @@ function HelpModal({ onClose }: { onClose: () => void }) {
   const paths = useGamePaths();
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/80 p-4 backdrop-blur-sm" onClick={onClose}>
-      <div className="hud-panel hud-corners max-w-2xl rounded-xl p-6 text-sm text-slate-300" onClick={(e) => e.stopPropagation()}>
+      <div className="hud-panel hud-corners max-h-[90dvh] max-w-2xl overflow-y-auto rounded-xl p-6 text-sm text-slate-300" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between">
           <h2 className="font-display text-xl font-bold uppercase tracking-[0.2em] text-hud2">Importing your keybinds</h2>
           <button type="button" onClick={onClose} className="text-slate-400 hover:text-hud2" aria-label="Close"><Ico name="close" className="h-4 w-4" /></button>
         </div>
+        <a className="mt-3 block text-hud hover:underline" href="/migration/" target="_blank" rel="noopener noreferrer">Moving to Star Controls? See the illustrated guide ↗</a>
         <ol className="mt-4 list-decimal space-y-3 pl-5">
           <li>
             <b className="text-slate-100">Your live bindings</b> — the game stores every change you make in

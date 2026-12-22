@@ -78,6 +78,21 @@ const templateValue = (picker) => picker.getAttribute('data-value');
     check(await lp.locator('a[href*="/library"], a[href*="SC-Mapper-setup"]').count() === 0, 'no online library or old installer link');
     check(await lp.getByTestId('open-web-version').getAttribute('href') === '/app', 'local preview uses the same origin for browser work');
     check(!await lp.getByTestId('returning-user-banner').isVisible(), 'no local profile prompt for first-time visitors');
+    await lp.getByRole('link', { name: /Coming from SC Keymap/ }).click();
+    await lp.getByRole('heading', { name: 'From SC Keymap to Star Controls' }).waitFor();
+    await lp.locator('#xml summary').click();
+    await lp.locator('#browser summary').click();
+    check(await lp.locator('#xml a[href="/app"]').isVisible(), 'XML help links to the editor on the same origin');
+    check(await lp.locator('#browser a[href$="/app"]').count() === 2, 'browser recovery links to both storage origins');
+    await lp.waitForLoadState('load');
+    check(await lp.locator('.shot img').evaluateAll(images => images.length > 0 && images.every(i => i.naturalWidth > 0)), 'guide screenshots load');
+    for (const width of [1440, 390, 320]) {
+      await lp.setViewportSize({ width, height: 900 });
+      check(await lp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'expanded migration guide fits ' + width);
+      check(await lp.locator('nav a[href="/app"]').evaluate(a => parseFloat(getComputedStyle(a).fontSize) > 0), 'editor link has a visible label at ' + width);
+    }
+    await lp.setViewportSize({ width: 1440, height: 900 });
+    await lp.goto(landingUrl);
     await lp.getByTestId('open-web-version').click();
     await lp.getByTestId('app-title').waitFor({ timeout: 30000 });
     check(new URL(lp.url()).pathname.replace(/\/$/, '') === '/app' && await lp.getByTestId('app-title').isVisible(), 'Open the web version loads the tool at /app');
@@ -88,6 +103,9 @@ const templateValue = (picker) => picker.getAttribute('data-value');
       await banner.getAttribute('target') === '_blank', 'the legacy banner leads directly to Star Controls in a new tab');
     await lp.getByRole('button', { name: 'Dismiss desktop app banner' }).click();
     check(!await banner.isVisible(), 'dismissing the banner keeps the editor open');
+    await lp.getByTestId('open-help').click();
+    check(await lp.locator('a[href="/migration/"]').isVisible(), 'guide remains in Help after banner dismissal');
+    await lp.keyboard.press('Escape');
     const windowsLink = lp.getByTestId('windows-app-link');
     check(await windowsLink.isVisible() && await windowsLink.getAttribute('href') === '/' && await windowsLink.getAttribute('target') === '_blank', 'browser editor offers the Windows page in a separate tab');
 

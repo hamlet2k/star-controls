@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Optional mirror download into data/raw/ for explicit npm run data:fetch use.
 # Normal dev/build/test uses the committed files in data/game/ from Federico's
-# 4.10.2 LIVE install (build 4.10.196.36804); ensure-data.mjs uses this mirror only
+# 5.0.0 LIVE install (build 5.0.205.33738); ensure-data.mjs uses this mirror only
 # when data/game/ is absent. Mirror: extracted P4K data (x3nnnonn/StarCitizenDiff), pinned to the
 # commit that holds sc-alpha-4.10.0 LIVE build 4.10.193.11644 (Sep 15 2026).
 # To try another mirror revision: SC_DATA_REF=<newer commit> npm run data:fetch

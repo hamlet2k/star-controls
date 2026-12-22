@@ -1,6 +1,7 @@
 // Unit tests: input-name mapping, editing, export structure and import -> export -> import round-trips.
 // Usage: npm run test:unit -- [game-exported layout files...]   (or SC_TEST_LAYOUTS=a.xml,b.xml)
 import assert from 'node:assert/strict';
+import { seedSlots } from '../src/lib/slots';
 import type { DeviceIdentity, DeviceTemplate } from '../src/lib/templates';
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { DOMParser, XMLSerializer } from '@xmldom/xmldom';
 
 const cl = await import('../src/lib/calloutLayout');
 const cap = await import('../src/lib/capture');
-const { buildRows } = await import('../src/lib/merge');
+const { buildRows, movedControls } = await import('../src/lib/merge');
 const { parseActionMaps } = await import('../src/lib/importer');
 const { buildExport, exportFileName } = await import('../src/lib/exporter');
 const ed = await import('../src/lib/edit');
@@ -140,17 +141,17 @@ t('profile names: rename persists through existing storage without changing ids,
   } finally { (globalThis as any).localStorage = previous; }
 });
 
-t('default data: 4.10.2 LIVE client origin and build', () => {
-  assert.equal(defaults.meta.branch, 'sc-alpha-4.10.2');
-  assert.equal(defaults.meta.version, '4.10.196.36804');
-  assert.equal(defaults.meta.buildDate, 'Wed Oct 07 2026');
+t('default data: 5.0.0 LIVE client origin and build', () => {
+  assert.equal(defaults.meta.branch, 'sc-alpha-5.0.0');
+  assert.equal(defaults.meta.version, '5.0.205.33738');
+  assert.equal(defaults.meta.buildDate, 'Fri Dec 18 2026');
   assert.equal(defaults.meta.channel, 'LIVE');
   assert.equal(defaults.meta.sourceUrl, 'https://github.com/hamlet2k/star-controls/tree/main/data/game');
-  assert.ok(defaults.meta.source.includes('extracted from the 4.10.2 LIVE client'));
+  assert.ok(defaults.meta.source.includes('extracted from the 5.0.0 LIVE client'));
 });
 t('default data: player actions survive extraction cleanup; empty labels stay hidden', () => {
   assert.equal(defaults.maps.length, 50);
-  assert.equal(defaults.maps.flatMap((m: any) => m.actions).length, 1103);
+  assert.equal(defaults.maps.flatMap((m: any) => m.actions).length, 1096);
   const player = defaults.maps.find((m: any) => m.name === 'player');
   assert.equal(player.actions.length, 144);
   assert.equal(player.actions[0].name, 'moveleft');
@@ -159,6 +160,38 @@ t('default data: player actions survive extraction cleanup; empty labels stay hi
   for (const name of ['restrain', 'takedown_lethal', 'break_conversation_effects', 'spectate_enterpuremode']) {
     assert.equal(player.actions.find((a: any) => a.name === name)?.hidden, true, name);
   }
+});
+
+t('5.0 layout keeps the game header without inventing options or restoring a removed slot', () => {
+  const input = '<ActionMaps><CustomisationUIHeader description="Pilot &amp; crew"><devices><joystick instance="7"/><joystick instance="2"/></devices></CustomisationUIHeader><actionmap name="player"><action name="jump"><rebind input="js2_button3"/></action></actionmap></ActionMaps>';
+  const profile = parseActionMaps(input, 'layout_crew_exported.xml');
+  const opts = { format: 'layout' as const, name: 'crew' };
+  const xml = buildExport(defaults, profile, opts);
+  const slots = seedSlots(profile).slots.filter(s => s.slot === 'js');
+  assert.deepEqual(slots.map(s => s.instance), [2, 7]);
+  const devices = slots.map(s => ({ type: 'joystick' as const, instance: s.instance, unknown: s.unknown }));
+  assert.equal(buildExport(defaults, profile, { ...opts, devices }), xml);
+  assert.ok(xml.includes('description="Pilot &amp; crew"'));
+  assert.match(xml, /<joystick instance="7"\/>\s*<joystick instance="2"\/>/);
+  assert.ok(!xml.includes('<options type="joystick" instance="7"'));
+  assert.ok(!buildExport(defaults, profile, { ...opts, devices: [] }).includes('<joystick instance="7"'));
+});
+
+t('5.0 identifies moved controls without merging different 4.10 ship and vehicle bindings', () => {
+  const old = parseActionMaps(`<ActionMaps>
+    <actionmap name="spaceship_general"><action name="v_open_all_doors"><rebind input="js1_button2"/></action></actionmap>
+    <actionmap name="vehicle_general"><action name="v_open_all_doors"><rebind input="js1_button3"/></action></actionmap>
+    <actionmap name="turret_movement"><action name="turret_remote_cycle_next"><rebind input="kb1_p"/></action></actionmap>
+  </ActionMaps>`, 'layout_old_exported.xml');
+  const rows = buildRows(defaults, old);
+  const moved = movedControls(rows);
+  assert.deepEqual(moved.map(m => m.current.id).sort(), [
+    'seat_general/v_open_all_doors', 'seat_general/v_open_all_doors', 'turret_advanced/turret_remote_cycle_next',
+  ]);
+  assert.ok(rows.some(r => r.id === 'seat_general/v_cycle_industrial_mode' && r.bindings.some(b => b.input === 'm')));
+  assert.ok(rows.some(r => r.id === 'player_input_optical_tracking/hmd_theater_screen_move'));
+  const xml = buildExport(defaults, old, { format: 'layout', name: 'copy' });
+  assert.deepEqual(parseActionMaps(xml, 'layout_copy_exported.xml').rebinds, old.rebinds);
 });
 
 // Every input name the game itself uses, from defaultProfile (bundled defaults) + a real exported layout if present
@@ -307,7 +340,18 @@ for (const f of ['public/samples/actionmaps.xml', ...extraFiles]) {
       const p2 = parseActionMaps(xml, exportFileName({ format, name: p1.name }));
       assert.deepEqual(effective(p2), effective(p1));
       assert.deepEqual(norm(p2.rebinds), norm(p1.rebinds));
-      assert.equal(p2.settings!.blocks.length >= p1.settings!.blocks.length, true, 'device settings preserved');
+      // Older exports contain empty placeholders for unnamed high slots. The exporter
+      // deliberately omits those, but every actual setting must survive, even duplicates.
+      const remaining = p2.settings!.blocks.map(b => JSON.stringify(b));
+      for (const block of p1.settings!.blocks) {
+        if (block.tag === 'options' && !block.groups.length &&
+          block.attrs.every(([key]) => key === 'instance' || key === 'type') &&
+          dvo.blockType(block) === 'joystick' && dvo.blockInstance(block) > dvo.JOYSTICK_SETTING_INSTANCES &&
+          p1.devices.some(d => d.unknown && d.slot === 'js' && d.instance === dvo.blockInstance(block))) continue;
+        const i = remaining.indexOf(JSON.stringify(block));
+        assert.ok(i >= 0, 'device settings preserved: ' + JSON.stringify(block.attrs));
+        remaining.splice(i, 1);
+      }
       // export again: stable
       assert.equal(buildExport(defaults, p2, { format, name: p1.name }), xml);
       if (format === 'layout') {
@@ -360,7 +404,7 @@ if (extraFiles.length) {
     assert.deepEqual(actsOf(out), actsOf(src), 'action order');
     const rebindsOf = (s: string) => [...s.matchAll(/<rebind ([^>]*)\/>/g)].map((m) => m[1].replace(/(input="\w+_[^"]*?) +"/, (_, a) => `${a || ''}"`).replace(/_"/, '_ "')).sort();
     assert.deepEqual(rebindsOf(out), rebindsOf(src), 'identical rebind elements');
-    assert.equal(out.split('\n')[0], src.split('\n')[0]);
+    assert.equal(out.split(/\r?\n/)[0], src.split(/\r?\n/)[0]);
     const ws = (s: string) => s.replace(/\r\n/g, '\n').replace(/(input="\w+_[^"]*?\S) +"/g, '$1"').trimEnd();
     assert.equal(ws(out), ws(src), 'whole file identical to the game-written layout (except trailing spaces inside input values)');
   });
@@ -4350,6 +4394,7 @@ console.log('\ntemplate feed');
       missing: [{ type: 'query', key: 'tab' }], destination: 'https://starcontrols.app/', permanent: false,
     })), 'redirect only the old landing page, preserving editor bookmarks on the original host');
     assert.deepEqual(v.rewrites, [
+      { source: '/migration', destination: '/migration/index.html' },
       { source: '/library', destination: '/library/index.html' },
       { source: '/app', destination: '/editor.html' },
       { source: '/app/:path*', destination: '/editor.html' },

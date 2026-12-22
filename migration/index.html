@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>From SC Keymap to Star Controls · Migration guide</title>
+  <meta name="description" content="Find your SC Keymap workflow in Star Controls. Start with saved game controls, an exported XML file or a browser profile." />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="canonical" href="https://starcontrols.app/migration/" />
+  <link rel="stylesheet" href="/src/migration.css" />
+</head>
+<body id="top">
+  <header>
+    <nav aria-label="Main">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="34" height="34" />Star<span>Controls</span></a>
+      <a href="#reference">Quick reference</a>
+      <a class="nav-download" href="/app">SC Keymap ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="lead">
+      <p class="eyebrow">Windows migration guide</p>
+      <h1>From SC Keymap to <span>Star Controls</span></h1>
+      <p class="summary">Already flying with your preferred bindings? Skip the XML export. Star Controls reads the installed game’s defaults, your saved bindings and the device slots reported by Star Citizen.</p>
+    </div>
+    <div class="paths">
+      <h2>Where are your bindings?</h2>
+      <a class="start" href="#start">Already in Star Citizen <span>Start with Devices ↓</span></a>
+      <details id="xml">
+        <summary>In an exported XML file</summary>
+        <p>To keep editing a file, <a href="/app">open SC Keymap</a>, import the XML and export a new <b>Control Profile</b>. Keep the original. The Windows <b>Load mapping</b> command accepts Star Controls device JSON files. It cannot open a game layout XML directly.</p>
+        <p>To bring a layout into Windows, back up your current game controls first. Save <code>layout_&lt;name&gt;_exported.xml</code> under <code>USER\Client\0\Controls\Mappings</code> in the correct installation. In Star Citizen, open <b>Options → Keybindings → Control Profiles</b>, load the layout and check the assigned devices. Let the game save, then refresh <b>Devices</b> and <a href="#start">create a mapping</a>.</p>
+        <p>Have a full <code>actionmaps.xml</code> backup? Open it in the web editor and export a Control Profile first. Keep your active game file intact.</p>
+      </details>
+      <details id="browser">
+        <summary>Only in my browser</summary>
+        <p>Use the same computer, browser profile and site where you edited your bindings. Try <a href="https://sc-mapper.vercel.app/app">the original SC Mapper editor</a> or <a href="https://starcontrols.app/app">the Star Controls editor</a>. Each site stores its own profiles.</p>
+        <p>Select your profile and choose <b>Export → Control Profile</b>. Keep the XML as a backup, then follow the exported XML steps above. Browser-only edits, custom pictures and callout positions stay in the browser.</p>
+      </details>
+    </div>
+    <div class="steps" aria-label="Guide sections">
+      <a href="#start">01 &nbsp;Start</a>
+      <a href="#find">02 &nbsp;Find</a>
+      <a href="#edit">03 &nbsp;Edit</a>
+      <a href="#apply">04 &nbsp;Export</a>
+    </div>
+    <p class="hint">SC Keymap 5.0 and Star Controls for Windows 0.41.6 · Sample controls · Select any image to enlarge it.</p>
+    <section id="start">
+      <h2><span>01</span> Start with the controls you fly with</h2>
+      <div class="pair">
+        <div>
+          <h3>SC Keymap · Browser</h3>
+          <p>In <b>Profile</b>, import an XML file. Check the device order in <b>Game Slots &amp; Controllers</b>.</p>
+          <a class="shot" href="/migration/profile.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/profile.jpg" alt="Import arrow below Active profile in SC Keymap" /><span aria-hidden="true" style="left:8%;top:51%;width:20%;height:11%"></span></a>
+        </div>
+        <div>
+          <h3>Star Controls · Windows</h3>
+          <p>Open <b>Devices</b>. Check that each controller matches its game slot. Choose <b>Create from game</b> on the keyboard row to save and assign a personal copy. Skip this if your preferred mapping is already assigned.</p>
+          <a class="shot" href="/migration/create.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/create.jpg" alt="Create from game below the default keyboard mapping" /><span aria-hidden="true" style="left:34%;top:69%;width:25%;height:24%"></span></a><a class="shot" href="/migration/assigned.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/assigned.jpg" alt="The personal Keyboard · KB1 mapping is now Assigned and In sync" /><span aria-hidden="true" style="left:1%;top:4%;width:97%;height:51%"></span></a>
+        </div>
+      </div>
+    </section>
+    <section id="find">
+      <h2><span>02</span> Find the same action</h2>
+      <div class="pair">
+        <div>
+          <h3>SC Keymap · Browser</h3>
+          <p>Open <b>List</b> and search for <b>Cycle camera view</b>. Look for the Vehicles - View entry. In this example the keyboard binding is <kbd>F4</kbd>.</p>
+          <a class="shot" href="/migration/list.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/list.jpg" alt="The List search shows Cycle camera view assigned to F4" /><span aria-hidden="true" style="left:52%;top:82%;width:14%;height:11%"></span></a>
+        </div>
+        <div>
+          <h3>Star Controls · Windows</h3>
+          <p>Open <b>Review → Bindings</b>. Turn off <b>Changes</b> if selected, turn on <b>Bound</b> and search for the same action. Check the device filters. Use <b>Unbound</b> for actions with no assignment.</p>
+          <a class="shot" href="/migration/bound.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/bound.jpg" alt="Review with Bound selected and Cycle camera view in the search field" /><span aria-hidden="true" style="left:44%;top:26%;width:6%;height:25%"></span></a><a class="shot" href="/migration/review.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/review.jpg" alt="F4 appears under both In game and After export" /><span aria-hidden="true" style="left:35%;top:17%;width:39%;height:41%"></span></a>
+        </div>
+      </div>
+    </section>
+    <section id="edit">
+      <h2><span>03</span> Change one binding</h2>
+      <div class="pair">
+        <div>
+          <h3>SC Keymap · Browser</h3>
+          <p>Turn on <b>Edit</b>, select <kbd>F4</kbd> and press a replacement key.</p>
+          <a class="shot" href="/migration/rebind.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/rebind.jpg" alt="The browser listens for a replacement key" /><span aria-hidden="true" style="left:3%;top:23%;width:47%;height:35%"></span></a>
+        </div>
+        <div>
+          <h3>Star Controls · Windows</h3>
+          <p>In <b>Devices</b>, open the keyboard and select <kbd>F4</kbd>. Several actions can share a key. On the correct <b>Cycle camera view</b> row, choose <b>Bind</b> and press a new key. Press <kbd>Esc</kbd> to cancel.</p>
+          <a class="shot" href="/migration/keyboard.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/keyboard.jpg" alt="F4 selected on the keyboard with its actions on the right" /><span aria-hidden="true" style="left:15%;top:6%;width:4%;height:11%"></span></a><a class="shot" href="/migration/bind.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/bind.jpg" alt="The highlighted Bind button listens for a new key" /><span aria-hidden="true" style="left:79%;top:42%;width:6%;height:10%"></span></a>
+        </div>
+      </div>
+    </section>
+    <section id="apply">
+      <h2><span>04</span> Review the whole profile</h2>
+      <div class="pair">
+        <div>
+          <h3>SC Keymap · Browser</h3>
+          <p>Use <b>Export → Control Profile</b>. Save the XML to your game’s Mappings folder, then load the profile in Star Citizen.</p>
+          <a class="shot" href="/migration/layout.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/layout.jpg" alt="Control Profile creates a layout XML for Star Citizen" /><span aria-hidden="true" style="left:1%;top:7%;width:96%;height:42%"></span></a>
+        </div>
+        <div>
+          <h3>Star Controls · Windows</h3>
+          <p>In <b>Review</b>, select <b>Changes</b>. Compare <b>In game</b> and <b>After export</b> for every device. With Star Citizen running, choose <b>Export to game</b> and confirm only the changes you expect.</p>
+          <a class="shot" href="/migration/export.jpg" target="_blank" rel="noopener" title="View full size"><img src="/migration/export.jpg" alt="Full profile change count and Export to game button" /><span aria-hidden="true" style="left:85%;top:3%;width:14%;height:25%"></span></a><p>Star Controls writes the layout and tries to load it. If loading stops, follow the console instructions in the app. Check for confirmation and test your new binding in game.</p>
+        </div>
+      </div>
+    </section>
+    <section id="reference">
+      <h2>Quick reference</h2>
+      <dl>
+        <dt>Import XML</dt><dd>Devices reads the saved game profile. Use Create from game to make an editable copy per device. For an older file, use the <a href="#top">XML instructions above</a>.</dd>
+        <dt>Game version</dt><dd>Windows reads the selected installation’s control definitions. If controls look wrong, check the installation and profile path in Settings, then refresh.</dd>
+        <dt>Game Slots &amp; Controllers</dt><dd>Devices shows hardware next to game slots. Launch the game with controllers connected if slots are missing. Review any proposed slot moves before exporting.</dd>
+        <dt>List and filters</dt><dd>Review → Bindings. Search by action or input. Select Bound or Unbound to see more than the changes.</dd>
+        <dt>Keyboard and Devices</dt><dd>Open a device in Devices. Select a key or press a controller button to see its actions. Choose Bind to listen for a replacement.</dd>
+        <dt>Conflicts</dt><dd>Use the Conflicts filter to inspect shared inputs. Check which actions are active together before clearing a binding.</dd>
+        <dt>Axis settings</dt><dd>Open a mapped axis on the device to edit its curve. Review the changes and check whether a restart is required.</dd>
+        <dt>Profiles and templates</dt><dd>Mappings holds bindings and curves per device. Layouts holds pictures and callouts. A layout picture carries no bindings.</dd>
+        <dt>Export XML</dt><dd>Export to game writes the full profile across devices. You can keep using the web editor for a separately named XML download.</dd>
+      </dl>
+      <aside><b>Coming from 4.10?</b> In 5.0, ship and ground vehicle doors and locks share controls under Vehicles - Seats and Operator Modes. Remote turret cycling moved to Turret Advanced. In SC Keymap, check Unlisted and turn on Show unbound to find the new entries. Keep a backup before changing your profile.</aside>
+    </section>
+  </main>
+  <footer><a href="#top">Back to top ↑</a><a href="/app">Open SC Keymap</a><a href="/">Get Star Controls for Windows →</a></footer>
+</body>
+</html>

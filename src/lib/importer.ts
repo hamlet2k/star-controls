@@ -59,6 +59,10 @@ export function parseActionMaps(text: string, fileName: string): Profile {
 
   const header = container.getElementsByTagName('CustomisationUIHeader')[0];
   const profileName = container.getAttribute('profileName') || header?.getAttribute('label') || '';
+  // A 5.0 layout can declare unused joystick slots in an order different from the bindings.
+  const joysticks = Array.from(header?.getElementsByTagName('joystick') ?? [])
+    .map(el => Number(el.getAttribute('instance')))
+    .filter(n => Number.isSafeInteger(n) && n > 0);
 
   const devices = devicesOf(container);
   const settings = parseSettings(Array.from(container.children).filter((c) => c.tagName === 'options' || c.tagName === 'deviceoptions'));
@@ -91,6 +95,7 @@ export function parseActionMaps(text: string, fileName: string): Profile {
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
     name: defaultImportName(fileName, profileName),
     fileName,
+    ...(header && { layoutHeader: { description: header.getAttribute('description') ?? '', joysticks } }),
     importedAt: new Date().toISOString(),
     devices,
     rebinds,

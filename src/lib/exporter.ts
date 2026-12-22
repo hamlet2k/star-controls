@@ -79,14 +79,17 @@ export function buildExport(defaults: DefaultsData, profile: Profile, o: ExportO
     .sort((a, b) => a.type.localeCompare(b.type) || a.instance - b.instance);
 
   if (layout) {
+    const original = profile.layoutHeader?.joysticks ?? [];
+    const declared = o.devices ? original.filter(i => jsInst.includes(i)) : original;
+    const description = profile.layoutHeader?.description ?? '';
     L.push(`<ActionMaps version="1" optionsVersion="2" rebindVersion="2" profileName="${esc(name)}">`);
-    L.push(` <CustomisationUIHeader label="${esc(name)}" description="" image="">`);
+    L.push(` <CustomisationUIHeader label="${esc(name)}" description="${esc(description)}" image="">`);
     L.push('  <devices>');
     L.push('   <keyboard instance="1"/>');
     L.push('   <mouse instance="1"/>');
     for (const d of extraKm) L.push(`   <${d.type} instance="${d.instance}"/>`);
     for (const i of gpInst) L.push(`   <gamepad instance="${i}"/>`);
-    for (const i of jsInst) L.push(`   <joystick instance="${i}"/>`);
+    for (const i of new Set([...declared, ...jsInst])) L.push(`   <joystick instance="${i}"/>`);
     L.push('  </devices>');
     const cats: string[] = [];
     for (const m of maps) { const c = catOf.get(m) ?? ''; if (!cats.includes(c)) cats.push(c); }

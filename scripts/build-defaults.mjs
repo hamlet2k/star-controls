@@ -1,6 +1,6 @@
 // Builds src/data/defaults.json from Star Citizen's real game files:
 //   Normally copied from committed data/game/ by ensure-data.mjs: Federico's
-//   4.10.2 LIVE install, build 4.10.196.36804 (Wed Oct 07 2026).
+//   5.0.0 LIVE install, build 5.0.205.33738 (Fri Dec 18 2026).
 //   data/raw/defaultProfile.xml   (Data/Libs/Config/defaultProfile.xml)
 //   data/raw/global.ini           (Data/Localization/english/global.ini) - optional, for labels;
 //                                data/game/ retains only the keys looked up below
@@ -124,7 +124,7 @@ const out = {
     version: manifest.Version,
     buildDate: manifest.BuildDateStamp,
     channel: manifest.Tag === 'public' ? 'LIVE' : manifest.Tag,
-    source: 'Data/Libs/Config/defaultProfile.xml + Data/Localization/english/global.ini (extracted from the 4.10.2 LIVE client)',
+    source: `Data/Libs/Config/defaultProfile.xml + Data/Localization/english/global.ini (extracted from the ${manifest.Branch?.replace(/^sc-alpha-/, '')} ${manifest.Tag === 'public' ? 'LIVE' : manifest.Tag} client)`,
     sourceUrl: 'https://github.com/hamlet2k/star-controls/tree/main/data/game',
     generated: new Date().toISOString(),
   },

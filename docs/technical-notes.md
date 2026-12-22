@@ -3,8 +3,8 @@
 Background for contributors: where the default data comes from, how Star Citizen's keybinding files are structured, and the known limits of reading controllers in a browser. For the UX decisions behind the app, see [ux-decisions.md](ux-decisions.md).
 
 ## Data source
-Default bindings and labels are extracted from Federico's **sc-alpha-4.10.2 LIVE, build 4.10.196.36804**
-client (built Wed Oct 07 2026) and committed in
+Default bindings and labels are extracted from Federico's **sc-alpha-5.0.0 LIVE, build 5.0.205.33738**
+client (built Fri Dec 18 2026) and committed in
 [`data/game/`](https://github.com/hamlet2k/star-controls/tree/main/data/game):
 
 | File | Used for |
@@ -18,10 +18,10 @@ client (built Wed Oct 07 2026) and committed in
 forces regeneration), that script copies the committed files into `data/raw/` and runs `scripts/build-defaults.mjs`.
 The raw copies and generated JSON are not committed. Clean builds need no game-data downloads.
 
-`global.ini` is trimmed to the localization keys the builder looks up. A stray `<![CDATA[/> ... ]]>` fragment was removed
-from the player action map. Each change was verified to leave the generated JSON byte-identical except for `meta.generated`.
-All 50 maps and 1,103 actions (including all 144 player actions) match the 4.10.0 output; only 21 actions become hidden
-because their `UILabel` is now empty. Default inputs and option trees are unchanged.
+`global.ini` is trimmed to the localization keys the builder looks up. The 5.0.0 build has 50 maps and 1,096 actions, including 144 player actions.
+Nine door and lock actions from both spaceship_general and vehicle_general now share seat_general.
+The two remote turret cycling actions moved to turret_advanced. Industrial mode cycling and HMD theater screen movement are new.
+Older map entries remain under Unlisted so players can resolve conflicting assignments themselves.
 
 When `data/game/` is absent, `ensure-data.mjs` falls back to the community
 [StarCitizenDiff mirror](https://github.com/x3nnnonn/StarCitizenDiff/tree/908b76a0485036161ba700d369c7d92aca1c847b/P4kContents/Data/Libs/Config),

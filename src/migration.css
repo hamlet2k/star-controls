@@ -1,0 +1,52 @@
+@import './portal.css';
+
+main, nav, footer { width: min(1050px, 90%) }
+.lead { padding: clamp(32px, 6vw, 68px) 0 32px }
+h1 { font-size: clamp(40px, 5.2vw, 66px); text-wrap: balance }
+.summary { max-width: 77ch }
+.paths { border: 1px solid #304961; background: #0c1723; border-radius: 12px; padding: 20px clamp(16px, 3vw, 32px) 6px }
+.paths h2 { font-size: 20px; margin-bottom: 14px; letter-spacing: -.02em }
+.paths > * + * { border-top: 1px solid var(--line) }
+.paths details { padding: 0; border-bottom: 0 }
+.paths summary { font-size: 16px }
+.start, summary { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 12px; color: white; cursor: pointer; font-weight: 600 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 22px/1 monospace; color: var(--cyan) }
+details[open] summary::after { content: "−" }
+.start span, summary:hover, details[open] summary, main a { color: var(--cyan) }
+.start span { font-size: 14px; text-align: right }
+main a:not(.shot):hover { text-decoration: underline }
+details p, .pair p, dd, aside { color: #bdcfdf; line-height: 1.65; overflow-wrap: anywhere; margin: 0 0 16px }
+b, kbd { color: #f2f7ff }
+code, kbd { font: .91em Consolas, monospace; padding: 2px 4px; border-radius: 3px; background: #1c3145 }
+.steps { display: flex; gap: 12px 36px; flex-wrap: wrap; margin: 32px 0 10px; font-weight: 600 }
+.hint { color: var(--muted); font-size: 14px; margin-bottom: 26px }
+section { border-top: 1px solid var(--line); padding: 38px 0 48px; scroll-margin-top: 8px }
+main section:not(.legacy) h2 { font-size: clamp(27px, 3vw, 35px) }
+h2 span { color: var(--cyan); font: 500 .7em Consolas, monospace; margin-right: .4em }
+.pair { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5% }
+.pair > div { min-width: 0 }
+h3 { font: 600 13px/1.5 Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); margin: 26px 0 9px }
+.pair > :first-child h3 { color: #eabd82 }
+.shot { display: block; position: relative; width: fit-content; max-width: 100%; margin: 14px auto 0; cursor: zoom-in; border-radius: 8px; box-shadow: 0 0 0 1px #304961, 0 10px 30px #0002 }
+.shot img { display: block; max-width: 100%; border-radius: inherit }
+.shot span { position: absolute; border: 2px solid #ffd389; box-shadow: 0 0 0 1px #211805, 0 0 10px #ffb44355; border-radius: 5px; pointer-events: none }
+.shot:hover { outline: 1px solid var(--cyan) }
+.shot + p { margin-top: 18px }
+dl { display: grid; grid-template-columns: minmax(180px, 28%) 1fr; margin: 25px 0 }
+dt, dd { padding: 15px 0; border-top: 1px solid var(--line); margin: 0 }
+dt { font-weight: 600; padding-right: 15px }
+aside { padding: 14px 20px; background: #112130; border-left: 3px solid var(--cyan) }
+footer { justify-content: space-between; flex-wrap: wrap }
+@media(max-width: 760px) {
+  .pair, dl { display: block }
+  dd { border: 0; padding-top: 4px }
+  dt { padding-bottom: 0 }
+  nav a[href="#reference"] { display: none }
+  .steps { font-size: 14px; justify-content: space-between; gap: 8px }
+  .start span { max-width: 12ch }
+  section { padding-block: 28px }
+  nav { gap: 8px }
+  .brand { font-size: 18px; gap: 3px }
+  nav a.nav-download { padding: 7px; font-size: 13px }
+}

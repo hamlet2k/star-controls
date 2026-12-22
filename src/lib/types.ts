@@ -48,6 +48,8 @@ export interface Profile {
   fileName: string;
   importedAt: string;
   devices: ProfileDevice[];
+  /** Game layout metadata. The device picker can override the original slots. */
+  layoutHeader?: { description: string; joysticks: number[] };
   /** map name -> action name -> rebinds */
   rebinds: RebindMap;
   rebindCount: number;

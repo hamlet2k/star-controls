@@ -81,7 +81,7 @@ export function usedSlots(rebinds: RebindMap): { slot: Slot; instance: number }[
  * Slots of a freshly imported profile: keyboard and mouse (fixed), every device the file declares in <options>, and every
  * joystick / gamepad number its bindings use. No profile (game defaults): no slots at all, the user adds them.
  */
-export function seedSlots(profile: Pick<Profile, 'devices' | 'rebinds'> | null): SlotMap {
+export function seedSlots(profile: Pick<Profile, 'devices' | 'rebinds' | 'layoutHeader'> | null): SlotMap {
   if (!profile) return emptySlotMap();
   const slots: GameSlot[] = FIXED_SLOTS.map((f) => ({ ...f }));
   for (const d of profile.devices) {
@@ -91,6 +91,11 @@ export function seedSlots(profile: Pick<Profile, 'devices' | 'rebinds'> | null):
     if (d.unknown) s.unknown = true;
   }
   for (const u of usedSlots(profile.rebinds)) if (!slots.some((x) => x.slot === u.slot && x.instance === u.instance)) slots.push({ ...u });
+  // Keep header-only slots visible and removable without inventing device settings.
+  const present = new Set(slots.filter(s => s.slot === 'js').map(s => s.instance));
+  for (const instance of new Set(profile.layoutHeader?.joysticks)) {
+    if (!present.has(instance)) slots.push({ slot: 'js', instance, unknown: true });
+  }
   return { version: 1, slots: sortSlots(slots), hwTemplates: {}, pendingMatch: slots.some(isController) };
 }
 

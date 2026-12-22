@@ -87,3 +87,15 @@ export function buildRows(defaults: DefaultsData, profile: Profile | null): Row[
 }
 
 export const human = (s: string) => s.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+/** 5.0 merged ship and vehicle overrides. Let the player choose between them. */
+export function movedControls(rows: Row[]) {
+  const targets = new Map(rows.filter(r => !r.unlisted).map(r => [r.id, r]));
+  return rows.flatMap(old => {
+    if (!old.unlisted) return [];
+    const map = old.map === 'turret_movement' ? 'turret_advanced'
+      : ['spaceship_general', 'vehicle_general'].includes(old.map) ? 'seat_general' : null;
+    const current = map && targets.get(map + '/' + old.action);
+    return current ? [{ old, current }] : [];
+  });
+}

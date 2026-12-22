@@ -44,6 +44,8 @@ Existing SC Mapper users can accept the Windows update. Save pending edits first
 
 ## Legacy browser editor
 
+[From SC Keymap to Star Controls](https://starcontrols.app/migration/) shows how to work from current game settings, a saved XML layout or a browser profile.
+
 [Open SC Mapper in your browser](https://sc-mapper.vercel.app/app) using the same browser profile and computer as before.
 If you originally used the new domain, [open the editor on Star Controls](https://starcontrols.app/app).
 Browser storage is separate for each site. Export local work before clearing site data. Account sign-in,
@@ -108,8 +110,8 @@ This repository contains the Star Controls website and the legacy editor. The Wi
 - **Settings → Star Citizen folder**: set your install folder and channel (LIVE / PTU / EPTU / TECH-PREVIEW) and every
   path the app shows follows it, with a copy button.
 
-Default bindings come from the game's own `defaultProfile.xml`, currently **Star Citizen Alpha 4.10.2 LIVE**
-(build 4.10.196.36804, Wed Oct 07 2026), extracted from Federico's install and committed in `data/game/`.
+Default bindings come from the game's own `defaultProfile.xml`, currently **Star Citizen Alpha 5.0.0 LIVE**
+(build 5.0.205.33738, Fri Dec 18 2026), extracted from Federico's install and committed in `data/game/`.
 Dev and production builds copy these files into `data/raw/` and generate `src/data/defaults.json` without downloading game data.
 `global.ini` retains only localization keys used by the defaults builder; trimming it and removing a stray CDATA fragment
 from the player action map leave the generated bindings unchanged. When `data/game/` is absent, the builder falls back

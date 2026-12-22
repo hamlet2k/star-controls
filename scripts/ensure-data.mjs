@@ -1,9 +1,9 @@
 // Makes sure src/data/defaults.json exists before dev/build/test, and (re)generates the default device art (src/lib/defaultStickArt.ts, defaultThrottleArt.ts, defaultGamepadArt.ts) and the
 // device-specific template art (src/lib/deviceArt/*.ts).
 // If defaults are missing (or --force is passed), copies the committed data/game/ files into
-// data/raw/ and runs build-defaults. Source: Federico's 4.10.2 LIVE client, build 4.10.196.36804.
+// data/raw/ and runs build-defaults. Source: Federico's 5.0.0 LIVE client, build 5.0.205.33738.
 // Only when data/game/ is absent, uses the pinned StarCitizenDiff mirror (SC_DATA_REF overrides it).
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 
 const REF = process.env.SC_DATA_REF || '908b76a0485036161ba700d369c7d92aca1c847b';
 const BASE = `https://raw.githubusercontent.com/x3nnnonn/StarCitizenDiff/${REF}`;
@@ -17,7 +17,8 @@ const out = new URL('../src/data/defaults.json', import.meta.url);
 const gameDir = new URL('../data/game/', import.meta.url);
 const rawDir = new URL('../data/raw/', import.meta.url);
 
-if (existsSync(out) && !process.argv.includes('--force')) {
+const inputs = [new URL('./build-defaults.mjs', import.meta.url), ...Object.keys(FILES).map(name => new URL(name, gameDir))];
+if (existsSync(out) && !process.argv.includes('--force') && !inputs.some(file => existsSync(file) && statSync(file).mtimeMs > statSync(out).mtimeMs)) {
   console.log('[data] src/data/defaults.json present');
 } else {
   mkdirSync(rawDir, { recursive: true });
