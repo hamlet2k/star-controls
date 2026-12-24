@@ -10,7 +10,7 @@ try{
  assert.deepEqual(await photos.evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src'))),
    ['apache','carrier','cougar','ddi'].map(id=>'/showcase/mfd-'+id+'.png'));
  assert.equal(await page.locator('#mfd-layout option').count(),5);
- for (const href of ['https://github.com/hamlet2k/star-controls','https://ko-fi.com/hamlet2k']) {
+ for (const href of ['https://github.com/hamlet2k/star-controls','https://ko-fi.com/sphereconnect']) {
    const link = page.locator('header a[href="'+href+'"]');
    assert.ok(await link.getAttribute('aria-label'));
    assert.equal(await link.getAttribute('rel'),'noopener noreferrer');

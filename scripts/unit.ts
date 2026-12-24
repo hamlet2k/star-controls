@@ -4494,7 +4494,7 @@ t('multi-view page layout: column width, minimum, grow, and nothing above the ca
     assert.ok(html.includes('href="https://github.com/hamlet2k/star-controls/releases/latest/download/Star-Controls-setup.exe"'));
     assert.ok(html.includes('href="https://sc-mapper.vercel.app/app"'));
     assert.ok(!html.includes('SC-Mapper-setup.exe') && !html.includes('/library/'));
-    assert.equal(site.KOFI_URL, 'https://ko-fi.com/hamlet2k');
+    assert.equal(site.KOFI_URL, 'https://ko-fi.com/sphereconnect');
     assert.equal(site.APP_PATH, '/app');
   });
   await t('site: /app (and subpaths) are the web tool; the site root is not', () => {

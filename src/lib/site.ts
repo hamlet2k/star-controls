@@ -1,4 +1,4 @@
-export const KOFI_URL = 'https://ko-fi.com/hamlet2k';
+export const KOFI_URL = 'https://ko-fi.com/sphereconnect';
 export const REPO_URL = 'https://github.com/hamlet2k/star-controls';
 export const FEEDBACK_URL = 'https://github.com/hamlet2k/star-controls/issues/new';
 

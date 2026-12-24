@@ -74,7 +74,7 @@ const templateValue = (picker) => picker.getAttribute('data-value');
     check(await lp.title().then(title => title.startsWith('Star Controls')), 'landing introduces Star Controls');
     const download = lp.getByTestId('download-windows');
     check(await download.isVisible() && await download.getAttribute('href') === 'https://github.com/hamlet2k/star-controls/releases/latest/download/Star-Controls-setup.exe', 'the new installer is the only download');
-    check(await lp.getByTestId('kofi-link').getAttribute('href') === 'https://ko-fi.com/hamlet2k', 'Ko-fi link is present');
+    check(await lp.getByTestId('kofi-link').getAttribute('href') === 'https://ko-fi.com/sphereconnect', 'Ko-fi link is present');
     check(await lp.locator('a[href*="/library"], a[href*="SC-Mapper-setup"]').count() === 0, 'no online library or old installer link');
     check(await lp.getByTestId('open-web-version').getAttribute('href') === '/app', 'local preview uses the same origin for browser work');
     check(!await lp.getByTestId('returning-user-banner').isVisible(), 'no local profile prompt for first-time visitors');
@@ -3355,7 +3355,7 @@ console.log('\nround 9: slot picker in the sidebar, narrow fallback');
 }
 
 // ---- header links: Feedback (GitHub issues), GitHub repo, Support (Ko-fi). Plain links, new tab, no widget script
-const HEADER_LINKS = { feedback: 'https://github.com/hamlet2k/star-controls/issues/new', github: 'https://github.com/hamlet2k/star-controls', support: 'https://ko-fi.com/hamlet2k' };
+const HEADER_LINKS = { feedback: 'https://github.com/hamlet2k/star-controls/issues/new', github: 'https://github.com/hamlet2k/star-controls', support: 'https://ko-fi.com/sphereconnect' };
 /** href / target / rel / accessible name / visible label / box of each header link, plus whether the title row overflows */
 const headerLinkInfo = (pg) => pg.evaluate((ids) => {
   const row = document.querySelector('header').firstElementChild;
